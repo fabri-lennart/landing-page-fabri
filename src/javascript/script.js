@@ -1,8 +1,25 @@
-// ── HEADER SCROLL ──────────────────────────
+// ── HEADER AND ACTIVE SECTION ───────────────
 const header = document.getElementById('site-header');
-window.addEventListener('scroll', () => {
+const sections = ['hero','experience','tech-stack','systems','activity'];
+const navLinks = document.querySelectorAll('.nav-links a');
+let scrollQueued = false;
+function updateScrollUI() {
   header.classList.toggle('scrolled', window.scrollY > 20);
+  const y = window.scrollY + 120;
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el || y < el.offsetTop || y >= el.offsetTop + el.offsetHeight) return;
+    navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${id}`));
+  });
+  scrollQueued = false;
+}
+window.addEventListener('scroll', () => {
+  if (!scrollQueued) {
+    scrollQueued = true;
+    requestAnimationFrame(updateScrollUI);
+  }
 }, { passive: true });
+updateScrollUI();
 
 // ── MOBILE MENU ────────────────────────────
 const mobileBtn  = document.getElementById('mobile-toggle');
@@ -11,17 +28,48 @@ const mobileMenu = document.getElementById('mobile-menu');
 mobileBtn.addEventListener('click', () => {
   const open = mobileMenu.classList.toggle('open');
   mobileBtn.setAttribute('aria-expanded', String(open));
-  mobileBtn.innerHTML = open
-    ? '<i class="fa-solid fa-xmark"></i>'
-    : '<i class="fa-solid fa-bars"></i>';
+  mobileBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
 });
 document.querySelectorAll('.mob-link').forEach(l =>
   l.addEventListener('click', () => {
     mobileMenu.classList.remove('open');
     mobileBtn.setAttribute('aria-expanded', 'false');
-    mobileBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    mobileBtn.setAttribute('aria-label', 'Open menu');
   })
 );
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && mobileMenu.classList.contains('open')) {
+    mobileMenu.classList.remove('open');
+    mobileBtn.setAttribute('aria-expanded', 'false');
+    mobileBtn.setAttribute('aria-label', 'Open menu');
+    mobileBtn.focus();
+  }
+});
+
+// ── WORD BY WORD MANIFESTO REVEAL ──────────
+const manifesto = document.getElementById('manifesto-line');
+if (manifesto) {
+  const words = manifesto.textContent.trim().split(/\s+/);
+  manifesto.replaceChildren(...words.flatMap((word, index) => {
+    const span = document.createElement('span');
+    span.className = 'manifesto-word';
+    span.textContent = word;
+    return index ? [document.createTextNode(' '), span] : [span];
+  }));
+  const wordEls = [...manifesto.querySelectorAll('.manifesto-word')];
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    wordEls.forEach(word => word.classList.add('is-lit'));
+  } else {
+    const manifestoObserver = new IntersectionObserver(entries => {
+      if (!entries[0].isIntersecting) return;
+      wordEls.forEach((word, index) => {
+        window.setTimeout(() => word.classList.add('is-lit'), index * 85);
+      });
+      manifestoObserver.disconnect();
+    }, { threshold: .5 });
+    manifestoObserver.observe(manifesto);
+  }
+}
 
 // ── INTERACTIVE SYSTEMS SHOWCASE ────────────
 const systemExamples = {
@@ -117,23 +165,3 @@ const langObs = new IntersectionObserver(entries => {
   });
 }, { threshold: 0.3 });
 document.querySelectorAll('.lang-fill').forEach(f => langObs.observe(f));
-
-// ── ACTIVE NAV LINK ────────────────────────
-const sections  = ['hero','experience','tech-stack','systems','activity'];
-const navLinks  = document.querySelectorAll('.nav-links a');
-
-window.addEventListener('scroll', () => {
-  const y = window.scrollY + 100;
-  sections.forEach(id => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    if (y >= el.offsetTop && y < el.offsetTop + el.offsetHeight) {
-      navLinks.forEach(a => a.classList.remove('active'));
-      const a = document.querySelector(`.nav-links a[href="#${id}"]`);
-      if (a) a.classList.add('active');
-    }
-  });
-}, { passive: true });
-
-// Init
-header.classList.toggle('scrolled', window.scrollY > 20);

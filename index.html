@@ -19,14 +19,16 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
         integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="src/styles/header.css" />
   <link rel="stylesheet" href="src/styles/styles.css" />
+  <link rel="stylesheet" href="src/styles/redesign.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
   <!-- ══════════════════════════════════════
        HEADER
@@ -47,8 +49,8 @@
         <li><a href="#activity">GitHub</a></li>
       </ul>
       <a href="mailto:fabrilennart@gmail.com" class="nav-cta">Contact</a>
-      <button id="mobile-toggle" aria-label="Menu" aria-expanded="false">
-        <i class="fa-solid fa-bars"></i>
+      <button id="mobile-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="menu-line"></span><span class="menu-line"></span>
       </button>
     </nav>
     <div id="mobile-menu">
@@ -60,25 +62,35 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
 
     <!-- ══════════════════════════════════════
          HERO
     ══════════════════════════════════════ -->
-    <section id="hero">
+    <section id="hero" aria-labelledby="hero-title">
+      <div class="hero-art" aria-hidden="true">
+        <img src="src/images/hero-orb.webp" alt="" fetchpriority="high" />
+        <span class="hero-art-index">F / 001 &nbsp; SYSTEMS IN MOTION</span>
+        <span class="hero-art-crosshair hero-art-crosshair-one">+</span>
+        <span class="hero-art-crosshair hero-art-crosshair-two">+</span>
+      </div>
       <div class="hero-inner">
         <div class="hero-left">
-          <p class="hero-eyebrow">FABRICIO LENNART · AI ENGINEER</p>
-          <h1 class="hero-title">
+          <p class="hero-eyebrow"><span class="hero-pulse" aria-hidden="true"></span> FABRICIO LENNART / AI ENGINEER</p>
+          <h1 class="hero-title" id="hero-title">
             <span class="line-white">I turn messy data</span>
             <span class="line-purple">into useful AI.</span>
           </h1>
           <p class="hero-desc">I build the data foundations, vision systems and AI workflows that help teams see what matters and act faster.</p>
           <div class="hero-actions">
-            <a href="mailto:fabrilennart@gmail.com?subject=AI%20engineering%20project" class="btn-purple">Build with me <i class="fa-solid fa-arrow-right"></i></a>
-            <a href="#systems" class="btn-outline-dark">Explore my work</a>
+            <a href="mailto:fabrilennart@gmail.com?subject=AI%20engineering%20project" class="btn-purple">Discuss a project <span aria-hidden="true">↗</span></a>
+            <a href="#systems" class="hero-text-link">See how I work <span aria-hidden="true">↘</span></a>
           </div>
-          <div class="hero-socials">
+          <div class="hero-author">
+            <img src="src/images/fabricio.png" alt="Portrait of Fabricio Lennart" width="56" height="56" />
+            <p><strong>Fabricio Lennart</strong><span>I design, build and explain the systems myself.</span></p>
+          </div>
+          <div class="hero-socials" aria-label="Fabricio's profiles">
             <a href="https://www.linkedin.com/in/fabricio-lennart/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">
               <i class="fa-brands fa-linkedin"></i>
             </a>
@@ -93,16 +105,22 @@
             </a>
           </div>
         </div>
-        <div class="hero-right">
-          <div class="hero-photo-wrap">
-            <div class="photo-glow"></div>
-            <img src="src/images/fabricio.png" alt="Fabricio Lennart" class="hero-photo" />
-          </div>
+        <div class="hero-right" aria-hidden="true">
+          <span class="hero-right-kicker">FROM SIGNAL TO SYSTEM</span>
+          <span class="hero-right-code">01 / collect<br />02 / understand<br />03 / act</span>
         </div>
       </div>
-      <div class="scroll-hint">
-        <span>SCROLL</span>
-        <div class="scroll-line"></div>
+      <div class="hero-bottom">
+        <span>DATA SYSTEMS</span><span>COMPUTER VISION</span><span>AI WORKFLOWS</span>
+        <span class="hero-bottom-scroll">SCROLL TO EXPLORE ↓</span>
+      </div>
+    </section>
+
+    <section class="manifesto-section" aria-label="Engineering philosophy">
+      <div class="manifesto-inner">
+        <p class="manifesto-eyebrow">THE WAY I THINK</p>
+        <p class="manifesto-line" id="manifesto-line">The best AI starts when you can see the real problem clearly.</p>
+        <span class="manifesto-ascii" aria-hidden="true">[ SIGNAL → CONTEXT → ACTION ]</span>
       </div>
     </section>
 
@@ -275,13 +293,11 @@
       <div class="portfolio-inner activity-row">
         <div>
           <p class="portfolio-kicker">OPEN SOURCE</p>
-          <h2>GitHub activity</h2>
+          <h2>See the work behind the words.</h2>
+          <p class="activity-intro">Explore my repositories and the way I approach data and AI engineering.</p>
         </div>
-        <a class="activity-chart-link" href="https://github.com/fabri-lennart" target="_blank" rel="noopener" aria-label="See daily contribution activity on GitHub">
-          <img class="activity-chart" src="https://ghchart.rshah.org/7c3aed/fabri-lennart" alt="Daily contribution calendar for fabri-lennart on GitHub" loading="lazy">
-        </a>
         <a class="activity-link" href="https://github.com/fabri-lennart" target="_blank" rel="noopener">
-        View GitHub profile <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        Explore my GitHub <span aria-hidden="true">↗</span>
         </a>
       </div>
     </section>
@@ -303,586 +319,6 @@
           <button class="btn-purple" type="submit">Send message <i class="fa-solid fa-arrow-right"></i></button>
           <p class="form-note">Your email app will open with the message ready to send.</p>
         </form>
-      </div>
-    </section>
-
-    <!-- ══════════════════════════════════════
-         SECTION 01 — ABOUT
-    ══════════════════════════════════════ -->
-    <section id="about" class="section legacy-section">
-      <div class="section-header">
-        <span class="section-bg-num">01</span>
-        <div class="section-label-wrap">
-          <p class="section-num-label">SECTION 1</p>
-          <h2 class="section-title">About Me</h2>
-        </div>
-      </div>
-
-      <div class="about-grid">
-        <div class="about-left reveal">
-          <p class="about-text">
-            I'm a Data Engineer with 3+ years building <strong>ETL/ELT pipelines and data
-            platforms</strong>, focused on AI and machine learning in production. Most of my work
-            lives on <strong>Google Cloud</strong> — ingesting from APIs and the open web, landing
-            it in BigQuery, modeling it with dbt, orchestrating it with Airflow, streaming it
-            through Kafka, and packaging everything in Docker so it runs the same everywhere.
-          </p>
-          <p class="about-text">
-            On top of that foundation I ship the ML and AI layer: training and serving models,
-            sentiment analysis pipelines, and LangChain agents and RAG systems wired into real
-            databases and APIs.
-          </p>
-          <p class="about-text">
-            I've delivered for remote teams across the <strong>United States, Australia, Spain,
-            Mexico, Chile and Argentina</strong> — building data infrastructure and leading
-            analytics projects end to end.
-          </p>
-          <div class="about-stats">
-            <div class="about-stat">
-              <span class="stat-big purple">3+</span>
-              <span class="stat-lbl">Years Experience</span>
-            </div>
-            <div class="about-stat">
-              <span class="stat-big purple">300+</span>
-              <span class="stat-lbl">Integrations</span>
-            </div>
-            <div class="about-stat">
-              <span class="stat-big purple">6</span>
-              <span class="stat-lbl">Countries</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="about-right reveal delay-1">
-          <!-- Languages card -->
-          <div class="info-card">
-            <div class="card-title-row">
-              <i class="fa-solid fa-language card-icon"></i>
-              <h3>Languages</h3>
-            </div>
-            <div class="lang-list">
-              <div class="lang-row">
-                <span class="lang-name">Spanish</span>
-                <span class="lang-level">Native</span>
-              </div>
-              <div class="lang-bar"><div class="lang-fill" data-w="1"></div></div>
-              <div class="lang-row">
-                <span class="lang-name">English</span>
-                <span class="lang-level">C1</span>
-              </div>
-              <div class="lang-bar"><div class="lang-fill" data-w=".88"></div></div>
-              <div class="lang-row">
-                <span class="lang-name">Portuguese</span>
-                <span class="lang-level">B2</span>
-              </div>
-              <div class="lang-bar"><div class="lang-fill" data-w=".72"></div></div>
-            </div>
-          </div>
-
-          <!-- Certifications card -->
-          <div class="info-card">
-            <div class="card-title-row">
-              <i class="fa-solid fa-award card-icon"></i>
-              <h3>Certifications</h3>
-            </div>
-            <div class="cert-list">
-              <div class="cert-row">
-                <span class="cert-dot"></span>
-                <div>
-                  <p class="cert-name">Certified Data Analyst</p>
-                  <p class="cert-org">Tableau</p>
-                </div>
-              </div>
-              <div class="cert-row">
-                <span class="cert-dot"></span>
-                <div>
-                  <p class="cert-name">Data Cloud Consultant</p>
-                  <p class="cert-org">Salesforce</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Education card -->
-          <div class="info-card">
-            <div class="card-title-row">
-              <i class="fa-solid fa-graduation-cap card-icon"></i>
-              <h3>Education</h3>
-            </div>
-            <div class="cert-list">
-              <div class="cert-row">
-                <span class="cert-dot"></span>
-                <div>
-                  <p class="cert-name">Software Engineering</p>
-                  <p class="cert-org">Jala University, USA</p>
-                  <span class="badge-green">In progress</span>
-                </div>
-              </div>
-              <div class="cert-row">
-                <span class="cert-dot"></span>
-                <div>
-                  <p class="cert-name">Bachelor of Science in Economics</p>
-                  <p class="cert-org">San Simon University, Bolivia</p>
-                  <span class="badge-purple">2022</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══════════════════════════════════════
-         SECTION 02 — WHAT I DO
-    ══════════════════════════════════════ -->
-    <section id="services" class="section legacy-section">
-      <div class="section-header">
-        <span class="section-bg-num">02</span>
-        <div class="section-label-wrap">
-          <p class="section-num-label">SECTION 2</p>
-          <h2 class="section-title">What I Do</h2>
-        </div>
-      </div>
-
-      <div class="services-grid">
-        <div class="service-card reveal">
-          <div class="service-icon"><i class="fa-solid fa-diagram-project"></i></div>
-          <h3 class="service-title">ETL / ELT Pipelines</h3>
-          <p class="service-desc">
-            End-to-end ingestion, transformation and modeling. Raw sources to analytics-ready
-            layers, incremental loads, data quality tests and dimensional models.
-          </p>
-          <div class="service-tags">
-            <span>dbt</span><span>BigQuery</span><span>SQL</span><span>Python</span>
-          </div>
-        </div>
-
-        <div class="service-card reveal delay-1">
-          <div class="service-icon"><i class="fa-solid fa-brain"></i></div>
-          <h3 class="service-title">AI &amp; Machine Learning</h3>
-          <p class="service-desc">
-            LangChain agents and RAG over company data, sentiment analysis and predictive models
-            with KNIME and scikit-learn, served through APIs and scheduled workflows.
-          </p>
-          <div class="service-tags">
-            <span>LangChain</span><span>RAG</span><span>scikit-learn</span><span>KNIME</span>
-          </div>
-        </div>
-
-        <div class="service-card reveal delay-1">
-          <div class="service-icon"><i class="fa-solid fa-cloud"></i></div>
-          <h3 class="service-title">Orchestration &amp; Cloud</h3>
-          <p class="service-desc">
-            Airflow and Kestra pipelines on GCP, event streaming with Kafka, provisioned with
-            Terraform and deployed through CI/CD.
-          </p>
-          <div class="service-tags">
-            <span>Airflow</span><span>Kestra</span><span>Kafka</span><span>Terraform</span>
-          </div>
-        </div>
-
-        <div class="service-card reveal delay-2">
-          <div class="service-icon"><i class="fa-solid fa-robot"></i></div>
-          <h3 class="service-title">Scraping &amp; Automation</h3>
-          <p class="service-desc">
-            Resilient extraction against dynamic sites and APIs. Headless browsers, async
-            collection, retry and rate-limit handling, plus event-driven workflows with n8n.
-          </p>
-          <div class="service-tags">
-            <span>Playwright</span><span>n8n</span><span>asyncio</span><span>FastAPI</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══════════════════════════════════════
-         SECTION 03 — TECH STACK
-    ══════════════════════════════════════ -->
-    <section id="stack" class="section legacy-section">
-      <div class="section-header">
-        <span class="section-bg-num">03</span>
-        <div class="section-label-wrap">
-          <p class="section-num-label">SECTION 3</p>
-          <h2 class="section-title">Tech Stack</h2>
-        </div>
-      </div>
-
-      <div class="stack-layout reveal">
-        <!-- Left: visual -->
-        <div class="stack-visual">
-          <div class="stack-circle">
-            <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
-              <circle cx="60" cy="60" r="58" stroke="rgba(124,58,237,0.3)" stroke-width="1"/>
-              <circle cx="60" cy="60" r="10" fill="#7c3aed"/>
-              <circle cx="60" cy="60" r="5" fill="#a78bfa"/>
-              <!-- nodes -->
-              <circle cx="60" cy="14" r="5" fill="rgba(124,58,237,0.7)"/>
-              <circle cx="106" cy="60" r="5" fill="rgba(124,58,237,0.7)"/>
-              <circle cx="14" cy="60" r="5" fill="rgba(124,58,237,0.7)"/>
-              <circle cx="60" cy="106" r="5" fill="rgba(124,58,237,0.7)"/>
-              <!-- lines -->
-              <line x1="60" y1="60" x2="60" y2="14" stroke="rgba(124,58,237,0.5)" stroke-width="1.5"/>
-              <line x1="60" y1="60" x2="106" y2="60" stroke="rgba(124,58,237,0.5)" stroke-width="1.5"/>
-              <line x1="60" y1="60" x2="14" y2="60" stroke="rgba(124,58,237,0.5)" stroke-width="1.5"/>
-              <line x1="60" y1="60" x2="60" y2="106" stroke="rgba(124,58,237,0.5)" stroke-width="1.5"/>
-            </svg>
-          </div>
-          <span class="float-tag" style="top:6%;left:52%">AI &amp; ML</span>
-          <span class="float-tag" style="top:40%;right:0%">Cloud</span>
-          <span class="float-tag" style="bottom:8%;left:0%">Data Pipelines</span>
-        </div>
-
-        <div class="stack-right">
-          <div class="tab-panel active" id="tab-core">
-            <h3 class="stack-group-title">Languages &amp; infrastructure</h3>
-            <div class="icon-grid">
-              <div class="icon-item"><img class="tech-icon" src="src/images/tech/python.svg" alt="" /><p>Python</p></div>
-              <div class="icon-item"><img class="tech-icon" src="src/images/tech/sql.svg" alt="" /><p>SQL</p></div>
-              <div class="icon-item"><img class="tech-icon" src="src/images/tech/go.svg" alt="" /><p>Go</p></div>
-              <div class="icon-item"><img class="tech-icon" src="src/images/tech/gnubash.svg" alt="" /><p>Bash</p></div>
-              <div class="icon-item"><img class="tech-icon" src="src/images/tech/docker.svg" alt="" /><p>Docker</p></div>
-              <div class="icon-item"><img class="tech-icon" src="src/images/tech/terraform.svg" alt="" /><p>Terraform</p></div>
-              <div class="icon-item"><img class="tech-icon" src="src/images/tech/linux.svg" alt="" /><p>Linux</p></div>
-              <div class="icon-item"><img class="tech-icon" src="src/images/tech/git.svg" alt="" /><p>Git</p></div>
-              <div class="icon-item"><img class="tech-icon" src="src/images/tech/githubactions.svg" alt="" /><p>GitHub Actions</p></div>
-            </div>
-          </div>
-
-          <div class="tab-panel" id="tab-pydata">
-            <h3 class="stack-group-title">Python for data</h3>
-            <div class="icon-grid">
-              <div class="icon-item"><img class="tech-icon" src="src/images/tech/pandas.svg" alt="" /><p>pandas</p></div>
-              <div class="icon-item"><img class="tech-icon" src="src/images/tech/numpy.svg" alt="" /><p>NumPy</p></div>
-              <div class="icon-item"><img class="tech-icon" src="src/images/tech/polars.svg" alt="" /><p>Polars</p></div>
-              <div class="icon-item"><img class="tech-icon" src="src/images/tech/apachespark.svg" alt="" /><p>PySpark</p></div>
-              <div class="icon-item"><img class="tech-icon" src="src/images/tech/sqlalchemy.svg" alt="" /><p>SQLAlchemy</p></div>
-              <div class="icon-item"><img class="tech-icon" src="src/images/tech/pydantic.svg" alt="" /><p>Pydantic</p></div>
-              <div class="icon-item"><img class="tech-icon" src="src/images/tech/fastapi.svg" alt="" /><p>FastAPI</p></div>
-              <div class="icon-item"><img class="tech-icon" src="src/images/tech/pytest.svg" alt="" /><p>pytest</p></div>
-            </div>
-          </div>
-
-          <div class="tab-panel" id="tab-dataeng">
-            <h3 class="stack-group-title">Data engineering</h3>
-            <div class="icon-grid">
-              <div class="icon-item"><img class="tech-icon" src="src/images/tech/googlecloud.svg" alt="" /><p>Google Cloud</p></div>
-              <div class="icon-item"><img class="tech-icon" src="src/images/tech/snowflake.svg" alt="" /><p>Snowflake</p></div>
-              <div class="icon-item"><img class="tech-icon" src="src/images/tech/apacheairflow.svg" alt="" /><p>Airflow</p></div>
-              <div class="icon-item"><img class="tech-icon" src="src/images/tech/kestra.svg" alt="" /><p>Kestra</p></div>
-              <div class="icon-item"><img class="tech-icon" src="src/images/tech/dbt.svg" alt="" /><p>dbt</p></div>
-              <div class="icon-item"><img class="tech-icon" src="src/images/tech/apachekafka.svg" alt="" /><p>Kafka</p></div>
-              <div class="icon-item"><img class="tech-icon" src="src/images/tech/postgresql.svg" alt="" /><p>PostgreSQL</p></div>
-              <div class="icon-item"><img class="tech-icon" src="src/images/tech/mongodb.svg" alt="" /><p>MongoDB</p></div>
-              <div class="icon-item"><img class="tech-icon" src="src/images/tech/duckdb.svg" alt="" /><p>DuckDB</p></div>
-              <div class="icon-item"><i class="fa-solid fa-cloud tech-fa"></i><p>MotherDuck</p></div>
-              <div class="icon-item"><img class="tech-icon" src="src/images/tech/salesforce.svg" alt="" /><p>Data Cloud</p></div>
-            </div>
-          </div>
-
-          <div class="tab-panel" id="tab-ai">
-            <h3 class="stack-group-title">AI &amp; automation</h3>
-            <div class="icon-grid">
-              <div class="icon-item"><img class="tech-icon" src="src/images/tech/langchain.svg" alt="" /><p>LangChain</p></div>
-              <div class="icon-item"><img class="tech-icon" src="src/images/tech/scikitlearn.svg" alt="" /><p>scikit-learn</p></div>
-              <div class="icon-item"><img class="tech-icon" src="src/images/tech/knime.svg" alt="" /><p>KNIME</p></div>
-              <div class="icon-item"><i class="fa-solid fa-robot tech-fa"></i><p>AI Agents</p></div>
-              <div class="icon-item"><i class="fa-solid fa-book-open tech-fa"></i><p>RAG</p></div>
-              <div class="icon-item"><img class="tech-icon" src="src/images/tech/n8n.svg" alt="" /><p>n8n</p></div>
-              <div class="icon-item"><img class="tech-icon" src="src/images/tech/playwright.svg" alt="" /><p>Playwright</p></div>
-              <div class="icon-item"><i class="fa-solid fa-face-smile tech-fa"></i><p>Sentiment</p></div>
-            </div>
-          </div>
-
-          <div class="tab-panel" id="tab-bi">
-            <h3 class="stack-group-title">Analytics &amp; BI</h3>
-            <div class="icon-grid">
-              <div class="icon-item"><img class="tech-icon" src="src/images/tech/tableau.svg" alt="" /><p>Tableau</p></div>
-              <div class="icon-item"><img class="tech-icon" src="src/images/tech/powerbi.svg" alt="" /><p>Power BI</p></div>
-              <div class="icon-item"><i class="fa-solid fa-chart-line tech-fa"></i><p>evidence.dev</p></div>
-              <div class="icon-item"><img class="tech-icon" src="src/images/tech/plotly.svg" alt="" /><p>Plotly</p></div>
-              <div class="icon-item"><img class="tech-icon" src="src/images/tech/googleanalytics.svg" alt="" /><p>GA4</p></div>
-              <div class="icon-item"><img class="tech-icon" src="src/images/tech/googletagmanager.svg" alt="" /><p>Tag Manager</p></div>
-            </div>
-          </div>
-
-          <div class="stack-badges">
-            <span class="stack-badge"><span class="badge-dot-sm"></span>+20 hrs/week automated</span>
-            <span class="stack-badge"><span class="badge-dot-sm"></span>Scalable</span>
-            <span class="stack-badge"><span class="badge-dot-sm"></span>Cloud Native</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══════════════════════════════════════
-         SECTION 04 — EXPERIENCE
-    ══════════════════════════════════════ -->
-    <section id="experience-legacy" class="section legacy-section">
-      <div class="section-header">
-        <span class="section-bg-num">04</span>
-        <div class="section-label-wrap">
-          <p class="section-num-label">SECTION 4</p>
-          <h2 class="section-title">Experience</h2>
-        </div>
-      </div>
-
-      <div class="exp-grid">
-        <!-- Timeline -->
-        <div class="exp-left reveal">
-          <div class="exp-col-title">
-            <i class="fa-solid fa-briefcase"></i> Career
-          </div>
-          <div class="timeline">
-
-            <div class="tl-item">
-              <div class="tl-dot"></div>
-              <div class="tl-card">
-                <div class="tl-head">
-                  <div>
-                    <h4 class="tl-role">Data Analyst</h4>
-                    <p class="tl-loc">Holley — Bowling Green, Kentucky, USA</p>
-                  </div>
-                  <div class="tl-meta">
-                    <span class="badge-type fulltime">Full-time</span>
-                    <span class="tl-date">2026 – Present</span>
-                  </div>
-                </div>
-                <ul class="tl-bullets">
-                  <li>Data pipelines and analytics on Snowflake with Python &amp; SQL</li>
-                  <li>Automation of recurring reporting and data workflows</li>
-                  <li>Analytics for the automotive &amp; performance parts business</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="tl-item">
-              <div class="tl-dot"></div>
-              <div class="tl-card">
-                <div class="tl-head">
-                  <div>
-                    <h4 class="tl-role">Data Specialist</h4>
-                    <p class="tl-loc">Remote, Mexico</p>
-                  </div>
-                  <div class="tl-meta">
-                    <span class="badge-type fulltime">Full-time</span>
-                    <span class="tl-date">May 2025 – 2026</span>
-                  </div>
-                </div>
-                <ul class="tl-bullets">
-                  <li>Data pipelines to Salesforce Data Cloud with GCP, S3 &amp; Snowflake</li>
-                  <li>Unified data sources with identity resolution capabilities</li>
-                  <li>Tableau dashboards connected to Data Cloud</li>
-                  <li>Sentiment analysis implementation with KNIME</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="tl-item">
-              <div class="tl-dot"></div>
-              <div class="tl-card">
-                <div class="tl-head">
-                  <div>
-                    <h4 class="tl-role">Data Analytics Team Leader</h4>
-                    <p class="tl-loc">Remote, Argentina</p>
-                  </div>
-                  <div class="tl-meta">
-                    <span class="badge-type fulltime">Full-time</span>
-                    <span class="tl-date">Jul 2024 – May 2025</span>
-                  </div>
-                </div>
-                <ul class="tl-bullets">
-                  <li>Led analytics team with agile methodologies</li>
-                  <li>Dashboards &amp; reports using Tableau, Power BI, SQL &amp; Python</li>
-                  <li>Predictive models for forecasting &amp; planning</li>
-                  <li>End-to-end project management</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="tl-item">
-              <div class="tl-dot"></div>
-              <div class="tl-card">
-                <div class="tl-head">
-                  <div>
-                    <h4 class="tl-role">Analytics Engineer</h4>
-                    <p class="tl-loc">Remote, Chile</p>
-                  </div>
-                  <div class="tl-meta">
-                    <span class="badge-type contract">Contract</span>
-                    <span class="tl-date">Mar 2024 – Jul 2024</span>
-                  </div>
-                </div>
-                <ul class="tl-bullets">
-                  <li>Interactive Tableau dashboards for stakeholders</li>
-                  <li>ETL with SQL &amp; Python</li>
-                  <li>Performance metrics aligned to business goals</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="tl-item">
-              <div class="tl-dot"></div>
-              <div class="tl-card">
-                <div class="tl-head">
-                  <div>
-                    <h4 class="tl-role">Tableau Instructor</h4>
-                    <p class="tl-loc">Remote, Spain</p>
-                  </div>
-                  <div class="tl-meta">
-                    <span class="badge-type contract">Contract</span>
-                    <span class="tl-date">Oct 2023 – Jan 2024</span>
-                  </div>
-                </div>
-                <ul class="tl-bullets">
-                  <li>Tableau training from basic to advanced level</li>
-                  <li>Data storytelling &amp; UX best practices</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="tl-item">
-              <div class="tl-dot"></div>
-              <div class="tl-card">
-                <div class="tl-head">
-                  <div>
-                    <h4 class="tl-role">Data Analyst</h4>
-                    <p class="tl-loc">Remote, Australia / USA</p>
-                  </div>
-                  <div class="tl-meta">
-                    <span class="badge-type contract">Contract</span>
-                    <span class="tl-date">Aug 2022 – Jul 2023</span>
-                  </div>
-                </div>
-                <ul class="tl-bullets">
-                  <li>Power BI dashboards &amp; KPI tracking</li>
-                  <li>Web analytics with GA4 &amp; Google Tag Manager</li>
-                  <li>Data-driven recommendations for business strategy</li>
-                </ul>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- Talks -->
-        <div class="exp-right reveal delay-1">
-          <div class="exp-col-title">
-            <i class="fa-solid fa-microphone"></i> Talks &amp; Contributions
-          </div>
-          <div class="talks-list">
-            <div class="talk-card">
-              <div class="talk-body">
-                <h4>BI as Code: The Revolution You Need to Know</h4>
-                <p>ValdezData</p>
-              </div>
-              <div class="talk-right">
-                <span class="talk-year">2026</span>
-              </div>
-            </div>
-            <div class="talk-card">
-              <div class="talk-body">
-                <h4>From API &amp; Low Code to Insights</h4>
-                <p>ComuniDatos User Group</p>
-              </div>
-              <div class="talk-right">
-                <span class="talk-year">2024</span>
-              </div>
-            </div>
-            <div class="talk-card">
-              <div class="talk-body">
-                <h4>First Steps with DuckDB</h4>
-                <p>Data Wizards Club</p>
-              </div>
-              <div class="talk-right">
-                <span class="talk-year">2024</span>
-              </div>
-            </div>
-            <div class="talk-footer-badge">
-              <i class="fa-solid fa-microphone-lines"></i>
-              Speaker &amp; Open Source Contributor
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══════════════════════════════════════
-         SECTION 05 — CONTACT
-    ══════════════════════════════════════ -->
-    <section id="contact" class="section legacy-section">
-      <div class="section-header">
-        <span class="section-bg-num">05</span>
-        <div class="section-label-wrap">
-          <p class="section-num-label">SECTION 5</p>
-          <h2 class="section-title">Contact</h2>
-        </div>
-      </div>
-
-      <div class="contact-grid">
-        <div class="contact-left reveal">
-          <h3 class="contact-heading">
-            Let's work on your<br>
-            <span class="text-purple">next project</span>
-          </h3>
-          <p class="contact-desc">
-            I'm open to remote data engineering roles, consulting projects and
-            collaborations in data and AI. If you have an interesting challenge,
-            let's talk.
-          </p>
-          <p class="contact-location">
-            <i class="fa-solid fa-location-dot"></i>
-            Bowling Green, Kentucky · Open to Remote
-          </p>
-          <a href="mailto:fabrilennart@gmail.com" class="btn-purple">
-            Send message <i class="fa-solid fa-arrow-up-right-from-square"></i>
-          </a>
-        </div>
-
-        <div class="contact-right reveal delay-1">
-          <a href="mailto:fabrilennart@gmail.com" class="contact-card">
-            <div class="contact-card-icon">
-              <i class="fa-solid fa-envelope"></i>
-            </div>
-            <div class="contact-card-body">
-              <p class="contact-card-label">Email</p>
-              <p class="contact-card-val">fabrilennart@gmail.com</p>
-            </div>
-            <i class="fa-solid fa-arrow-up-right-from-square contact-arrow"></i>
-          </a>
-
-          <a href="https://www.linkedin.com/in/fabricio-lennart/" class="contact-card" target="_blank" rel="noopener">
-            <div class="contact-card-icon">
-              <i class="fa-brands fa-linkedin"></i>
-            </div>
-            <div class="contact-card-body">
-              <p class="contact-card-label">LinkedIn</p>
-              <p class="contact-card-val">/in/fabricio-lennart</p>
-            </div>
-            <i class="fa-solid fa-arrow-up-right-from-square contact-arrow"></i>
-          </a>
-
-          <a href="https://github.com/fabri-lennart" class="contact-card" target="_blank" rel="noopener">
-            <div class="contact-card-icon">
-              <i class="fa-brands fa-github"></i>
-            </div>
-            <div class="contact-card-body">
-              <p class="contact-card-label">GitHub</p>
-              <p class="contact-card-val">/fabri-lennart</p>
-            </div>
-            <i class="fa-solid fa-arrow-up-right-from-square contact-arrow"></i>
-          </a>
-
-          <a href="https://wa.me/5511989481949" class="contact-card" target="_blank" rel="noopener">
-            <div class="contact-card-icon">
-              <i class="fa-brands fa-whatsapp"></i>
-            </div>
-            <div class="contact-card-body">
-              <p class="contact-card-label">WhatsApp</p>
-              <p class="contact-card-val">+55 11 98948-1949</p>
-            </div>
-            <i class="fa-solid fa-arrow-up-right-from-square contact-arrow"></i>
-          </a>
-        </div>
       </div>
     </section>
 
