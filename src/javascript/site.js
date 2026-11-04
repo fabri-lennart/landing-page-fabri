@@ -5,28 +5,29 @@
   const scene = $('#vision-scene');
   const textScene = $('#text-scene');
   const log = $('#demo-log');
+  let venue = 'restaurant';
   let active = 'vision';
   let timer;
   const demos = {
     vision: {
-      label: 'CAMERA 01 / PACKAGE INSPECTION', kicker: 'COMPUTER VISION', title: 'Make images actionable.',
-      description: 'Inspect a frame, identify what matters, and send uncertain cases to a human.',
-      button: 'Run inspection', initial: 'Camera feed connected', waiting: 'Awaiting inspection',
-      running: 'Scanning frame and locating objects', results: ['3 packages located', '1 low confidence result → human review'], note: 'This visual demonstrates an inspection workflow, not a live model inference.'
+      label: 'CAMERA 01 / RESTAURANT', kicker: 'COMPUTER VISION / USE CASE', title: 'Know when a queue is forming.',
+      description: 'Imagine a restaurant camera estimating arrivals and wait time, then alerting staff before the line becomes a problem.',
+      button: 'Inspect sample', initial: 'Simulated camera feed active', waiting: 'Tracking movement and wait time',
+      running: 'Reading sample movement data', results: ['6 people tracked in sample scene', 'Queue increasing → staff attention suggested'], note: 'Animated sample data. No live camera or model inference.'
     },
     agents: {
-      label: 'WORKFLOW 02 / CONTEXTUAL RESPONSE', kicker: 'AI AGENTS', title: 'Give agents real context.',
-      description: 'A useful agent checks its source, chooses a tool, and knows when to hand off.',
+      label: 'WORKFLOW 02 / ORDER SUPPORT', kicker: 'AI AGENTS / USE CASE', title: 'An answer with a source.',
+      description: 'Imagine a support agent looking up an order, drafting a helpful update, and asking a person to approve it.',
       button: 'Run agent flow', initial: 'Request received', waiting: 'Waiting for grounded response',
-      running: 'Checking source and selecting action', results: ['Relevant policy found in knowledge base', 'Response drafted → approval required'], note: 'Illustrative flow. No external service or AI model is connected.',
-      sceneKicker: 'SOURCE → REASONING → ACTION', input: '“Can we refund this order?”', output: 'Policy matched → draft for review'
+      running: 'Looking up sample order record', results: ['Sample order record retrieved', 'Customer update drafted → human approval'], note: 'Illustrative flow. No external service or AI model is connected.',
+      sceneKicker: 'REQUEST → ORDER RECORD → HUMAN REVIEW', input: '“Where is order #1042?”', source: 'Sample record: delivery delayed', output: 'Draft update → approve before sending'
     },
     automation: {
-      label: 'WORKFLOW 03 / EVENT TO ACTION', kicker: 'AUTOMATION', title: 'Close the loop.',
-      description: 'Connect an event to the right decision, then make the next step visible.',
+      label: 'WORKFLOW 03 / QUEUE ALERT', kicker: 'AUTOMATION / USE CASE', title: 'Turn a signal into action.',
+      description: 'When a sample queue passes its wait threshold, route a clear task to the right person.',
       button: 'Run workflow', initial: 'New event received', waiting: 'Awaiting rule evaluation',
-      running: 'Validating event and applying rule', results: ['Event validated', 'Review task created → owner notified'], note: 'Illustrative browser based workflow, not a connected business system.',
-      sceneKicker: 'TRIGGER → VALIDATION → ACTION', input: 'Inspection requires review', output: 'Task created for human operator'
+      running: 'Checking sample wait threshold', results: ['Wait threshold exceeded in sample', 'Staff review task created'], note: 'Illustrative browser based workflow, not a connected business system.',
+      sceneKicker: 'VISION SIGNAL → RULE → STAFF HANDOFF', input: 'Queue wait exceeds threshold', source: 'Sample rule: wait > 5 minutes', output: 'Alert staff member for review'
     }
   };
   const row = (message, className = '') => {
@@ -56,18 +57,37 @@
     $('#demo-title').textContent = data.title;
     $('#demo-description').textContent = data.description;
     $('#demo-note').textContent = data.note;
+    $('#venue-controls').hidden = key !== 'vision';
     runButton.firstChild.textContent = `${data.button} `;
     runButton.disabled = false;
     log.replaceChildren(row(data.initial), row(data.waiting, 'muted'));
     scene.classList.remove('scanning', 'scanned');
     scene.hidden = key !== 'vision';
     textScene.hidden = key === 'vision';
+    textScene.classList.remove('processing', 'complete');
     if (key !== 'vision') {
       $('#text-scene-kicker').textContent = data.sceneKicker;
       $('#flow-input').textContent = data.input;
+      $('#flow-source').textContent = data.source;
       $('#flow-output').textContent = data.output;
     }
   }
+  window.addEventListener('vision:venuechange', (event) => {
+    venue = event.detail;
+    const isStation = venue === 'station';
+    Object.assign(demos.vision, isStation ? {
+      label: 'CAMERA 02 / FUEL STATION', title: 'See the wait before the driver does.',
+      description: 'Imagine detecting vehicles at each pump, estimating dwell time, and surfacing the next bottleneck to staff.',
+      initial: 'Simulated pump feed active', waiting: 'Tracking vehicle dwell time',
+      running: 'Reading sample vehicle movement', results: ['4 vehicles tracked in sample scene', 'Pump 02 dwell time increasing → review suggested']
+    } : {
+      label: 'CAMERA 01 / RESTAURANT', title: 'Know when a queue is forming.',
+      description: 'Imagine a restaurant camera estimating arrivals and wait time, then alerting staff before the line becomes a problem.',
+      initial: 'Simulated camera feed active', waiting: 'Tracking movement and wait time',
+      running: 'Reading sample movement data', results: ['6 people tracked in sample scene', 'Queue increasing → staff attention suggested']
+    });
+    if (active === 'vision') selectDemo('vision');
+  });
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => selectDemo(tab.dataset.demo));
     tab.addEventListener('keydown', (event) => {
@@ -83,19 +103,12 @@
     runButton.disabled = true;
     $('#stage-state').textContent = 'PROCESSING';
     log.replaceChildren(row(data.initial), row(data.running));
-    if (key === 'vision') {
-      scene.classList.remove('scanned', 'scanning');
-      void scene.offsetWidth;
-      scene.classList.add('scanning');
-    }
+    if (key !== 'vision') textScene.classList.add('processing');
     timer = setTimeout(() => {
       if (active !== key) return;
       $('#stage-state').textContent = 'COMPLETE';
       log.replaceChildren(...data.results.map((result) => row(result)));
-      if (key === 'vision') {
-        scene.classList.remove('scanning');
-        scene.classList.add('scanned');
-      }
+      if (key !== 'vision') { textScene.classList.remove('processing'); textScene.classList.add('complete'); }
       runButton.disabled = false;
       runButton.firstChild.textContent = `Run again `;
     }, 1350);
@@ -111,6 +124,18 @@
   menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeMenu(); });
   $('#year').textContent = String(new Date().getFullYear());
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let scrollQueued = false;
+  const updateScroll = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    document.documentElement.style.setProperty('--page-progress', `${max > 0 ? (window.scrollY / max) * 100 : 0}%`);
+    if (!reduceMotion.matches && window.innerWidth > 700) {
+      $('.hero-visual').style.setProperty('--hero-parallax', `${Math.min(window.scrollY * .18, 120)}px`);
+    }
+    scrollQueued = false;
+  };
+  window.addEventListener('scroll', () => { if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(updateScroll); } }, { passive: true });
+  updateScroll();
   if ('IntersectionObserver' in window) {
     const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } });
