@@ -3,6 +3,7 @@
   const menuButton = $('.menu-toggle');
   const nav = $('#site-nav');
   const heroVideo = $('#hero-video');
+  const heroVision = $('.hero-vision');
   const motionButton = $('#motion-toggle');
   const rail = $('.rail-track');
   const storyTrack = $('#story-track');
@@ -104,6 +105,7 @@
 
   motionButton.addEventListener('click', () => {
     motionPaused = !motionPaused;
+    heroVision.classList.toggle('paused', motionPaused);
     motionButton.setAttribute('aria-pressed', String(motionPaused));
     motionButton.textContent = motionPaused ? 'Play film ▶' : 'Pause film Ⅱ';
     if (motionPaused) {
@@ -116,5 +118,14 @@
     }
   });
   heroVideo.play().catch(() => {});
+  document.querySelectorAll('a[href^="mailto:"]').forEach((link) => link.addEventListener('click', () => {
+    if (typeof window.clarity === 'function') window.clarity('event', 'contact_email_click');
+  }));
+  document.querySelectorAll('a[href*="linkedin.com/in/fabricio-lennart"]').forEach((link) => link.addEventListener('click', () => {
+    if (typeof window.clarity === 'function') window.clarity('event', 'linkedin_profile_click');
+  }));
+  $('.hero-link').addEventListener('click', () => {
+    if (typeof window.clarity === 'function') window.clarity('event', 'field_notes_open');
+  });
   updateScene();
 })();
