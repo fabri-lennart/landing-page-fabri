@@ -10,6 +10,8 @@
   const storyVideos = [...document.querySelectorAll('.story-video')];
   const storyCount = $('#story-count');
   const storyProgress = $('#story-progress-fill');
+  const overlays = [...document.querySelectorAll('.vision-layer')];
+  const formatTime = (seconds) => `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
   let motionPaused = false;
   let scheduled = false;
 
@@ -70,6 +72,13 @@
     const totalProgress = (index + stepProgress) / steps.length;
     storyProgress.style.width = `${(totalProgress * 100).toFixed(1)}%`;
     const activeFilm = steps[index].dataset.film;
+    overlays.forEach((overlay) => overlay.classList.toggle('active', overlay.dataset.overlay === activeFilm));
+    const sceneProgress = index === 2 ? 1 : stepProgress;
+    $('[data-metric="restaurant-count"]').textContent = String(4 + Math.floor(sceneProgress * 3)).padStart(2, '0');
+    $('[data-metric="restaurant-time"]').textContent = formatTime(155 + Math.round(sceneProgress * 105));
+    $('[data-metric="station-count"]').textContent = String(2 + Math.floor(sceneProgress * 2)).padStart(2, '0');
+    $('[data-metric="station-time"]').textContent = formatTime(196 + Math.round(sceneProgress * 97));
+    storyTrack.style.setProperty('--track-drift', `${(stepProgress * 12 - 6).toFixed(1)}px`);
     storyVideos.forEach((video) => {
       const active = video.dataset.film === activeFilm;
       video.classList.toggle('active', active);
