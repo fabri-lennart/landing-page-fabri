@@ -114,8 +114,8 @@
     if (!paused) elapsed += dt;
     const bounds = canvas.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const width = Math.max(1, Math.round(bounds.width * dpr));
-    const height = Math.max(1, Math.round(bounds.height * dpr));
+    const width = Math.max(1, Math.min(1600, Math.round(bounds.width * dpr)));
+    const height = Math.max(1, Math.min(900, Math.round(bounds.height * dpr)));
     if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
     ctx.setTransform(width / W, 0, 0, height / H, 0, 0);
     if (venue === 'restaurant') restaurant(elapsed); else station(elapsed);
