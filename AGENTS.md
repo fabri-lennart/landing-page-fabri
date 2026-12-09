@@ -58,6 +58,15 @@ approved. The next tasks are in his personal Trello board:
 - Case 03, with a real public scrape and the last verified pipeline output:
   https://trello.com/c/XZ2zeQhE
 
+The public `web-automation` repo has a real 1:17 demo at
+https://www.youtube.com/watch?v=04j1dgv_5Ro. Its Python/Helium script opens a
+configured page, clicks event filters/tabs and enters a search; it has no
+result assertions and is UI automation/QA, not a data pipeline. Its committed
+`config.ini` points to a placeholder URL and its README references a missing
+example config, so the repo needs cleanup before being claimed as a
+reproducible case. The ~00:38-00:43 browser segment may yield real footage,
+but verify the visible interaction in any eventual crop before labeling it.
+
 The Figma file has four boards with editable foundations, desktop/mobile
 applications, case treatments and source-media posters. Allo Variable is the
 canonical site font; it was unavailable in the Figma editor, so editable text
