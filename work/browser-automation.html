@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102316">
+  <meta name="description" content="A public case study of Fabricio Lennart's Python and Helium browser automation, with a real recorded adaptation on a public test shop.">
+  <meta property="og:title" content="Automating a browser with Python — Fabricio Lennart">
+  <meta property="og:description" content="A real recorded adaptation of a Python and Helium browser script, with the original source and its limits explained.">
+  <title>Browser automation with Python — Fabricio Lennart</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../src/fonts/AlloVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../src/styles/site.css">
+  <link rel="stylesheet" href="../src/styles/cases.css">
+</head>
+<body class="case-page automation-case-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="case-header" id="top">
+    <div class="wrap case-header-inner">
+      <a class="case-brand" href="../index.html" aria-label="Fabricio Lennart, home"><span>FL<span class="case-brand-mark">.</span></span><span class="case-brand-role">Data &amp; AI Engineer</span></a>
+      <nav class="case-nav" aria-label="Main navigation"><a href="../index.html#work">Work</a><a href="../index.html#approach">Approach</a><a href="../index.html#about">About</a></nav>
+      <a class="case-header-cta" href="../index.html#contact">Let's talk <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="wrap case-hero-inner">
+        <div>
+          <p class="case-breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../index.html#work">Work</a><span aria-hidden="true">/</span><span>Browser automation</span></p>
+          <span class="case-kicker">Python / Helium / browser automation</span>
+          <h1 id="case-title">Automating a browser<br><em>with Python.</em></h1>
+          <p class="case-hero-lead">A recorded adaptation of my Helium script signs in to a public test shop, sorts its products and adds an item to the cart. The original event-page flow is linked and described below.</p>
+          <div class="case-hero-actions">
+            <a class="case-primary-link" href="../tools/capture_browser_automation.py">Read the demo script <span aria-hidden="true">↗</span></a>
+            <a class="case-quiet-link" href="https://github.com/fabri-lennart/web-automation" target="_blank" rel="noopener noreferrer">Original project <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="case-hero-art">
+          <p class="case-art-label"><span>Recorded adapted run</span><span>Public test site</span></p>
+          <figure class="case-art-frame case-art-frame--browser">
+            <img src="../src/images/browser-automation-demo.gif" width="900" height="500" alt="Recorded Helium browser run on a public test shop: sign in, sort products and add one to the cart" loading="eager" decoding="async">
+          </figure>
+          <p class="case-art-note">The loop records an adapted script on SauceDemo. The original repository automates a different events page.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-facts" aria-label="Project facts">
+      <dl class="wrap case-facts-list">
+        <div><dt>Input</dt><dd>Public test shop</dd></div>
+        <div><dt>Method</dt><dd>Python + Helium</dd></div>
+        <div><dt>Visible result</dt><dd>Sort + cart update</dd></div>
+      </dl>
+    </section>
+
+    <section class="case-section" id="context" aria-labelledby="context-title">
+      <div class="wrap case-section-inner">
+        <p class="case-section-number">01 / Context</p>
+        <div>
+          <h2 id="context-title">One script controls the page.</h2>
+          <p>The public repository contains a small Helium prototype for an events interface. To make the behavior visible in this portfolio, a separate adapted run controls SauceDemo, a public practice shop. The browser footage shows actions happening instead of illustrating them with a diagram.</p>
+          <div class="case-split">
+            <div><h3>The original task</h3><p>Open a configured page, reveal its filters, visit past and coming events, and enter a search query.</p></div>
+            <div><h3>What the demo adds</h3><p>The adapted run signs in with a test user, sorts products and adds one item to the cart so the interactions are easy to see.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section case-section--tint" aria-labelledby="decisions-title">
+      <div class="wrap case-section-inner">
+        <p class="case-section-number">02 / How it works</p>
+        <div>
+          <h2 id="decisions-title">Open, sort, add to cart.</h2>
+          <p>The recorded adaptation uses Helium browser commands against the public test shop. Its sequence is distinct from the original event-page script.</p>
+          <div class="case-decisions">
+            <article class="case-decision"><span>01 / OPEN</span><h3>Start the browser</h3><p>Selenium starts headless Edge; Helium opens the public demo site and controls its page.</p></article>
+            <article class="case-decision"><span>02 / SORT</span><h3>Use the page controls</h3><p>The adapted script signs in with sample credentials and changes the product order.</p></article>
+            <article class="case-decision"><span>03 / CART</span><h3>Add an item</h3><p>It adds the Sauce Labs Onesie, then opens the cart. The adapted runner checks the sort order, cart badge and item name.</p></article>
+          </div>
+          <ul class="case-tech" aria-label="Technologies"><li>Python</li><li>Helium</li><li>Selenium</li><li>Edge</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="scope-title">
+      <div class="wrap case-section-inner">
+        <p class="case-section-number">03 / Scope</p>
+        <div>
+          <h2 id="scope-title">A real run of an adapted prototype.</h2>
+          <p>The public <code>main.py</code> interacts with an events page: Filters, PAST EVENTS, COMING EVENTS and a “code quality” search. It does not contain the SauceDemo login, sorting or cart steps shown in this portfolio loop. Those are a new, recorded adaptation of the same browser-control approach.</p>
+          <p>The original script does not assert the resulting page state. Its success messages mean a command raised no exception, not that a particular event or search result was found. The adapted runner adds checks for the first sorted product, a cart badge of one and the product name in the cart; those checks apply only to this demo. The committed <code>config.ini</code> has a placeholder URL and the README refers to an example config file that is absent, so the original repo is not yet turnkey.</p>
+          <div class="case-note"><strong>About the visual</strong><p>The GIF uses seven screenshots taken after real actions in an executed browser session on the public SauceDemo test site. It is not continuous video, a client website, the original events site or a production run.</p></div>
+          <a class="case-source-link" href="https://www.youtube.com/watch?v=04j1dgv_5Ro" target="_blank" rel="noopener noreferrer">Watch the original event-page demo <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="case-next" aria-label="Next project"><div class="wrap case-next-inner"><div><p class="case-next-label">Next project / Web scraping</p><a href="hockey-pipeline.html">Web scraping into a cloud warehouse</a></div><span class="case-next-arrow" aria-hidden="true">↗</span></div></nav>
+    <section class="case-close" aria-labelledby="close-title"><div class="wrap case-close-inner"><div><p class="case-kicker">Continue the conversation</p><h2 id="close-title">Have a data problem worth solving?</h2></div><div class="case-close-links"><a class="case-primary-link" href="../index.html#contact">Get in touch <span aria-hidden="true">↗</span></a><a class="case-quiet-link" href="../index.html#work">Back to selected work <span aria-hidden="true">↗</span></a></div></div></section>
+  </main>
+
+  <footer class="case-footer"><div class="wrap case-footer-inner"><strong>Fabricio Lennart<span class="case-brand-mark">.</span></strong><span>Data &amp; AI engineering, grounded in real work.</span><a href="https://github.com/fabri-lennart" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="../privacy.html">Privacy</a><a href="../src/fonts/OFL.txt">Allo font license</a></div></footer>
+</body>
+</html>

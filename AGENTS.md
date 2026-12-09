@@ -28,17 +28,22 @@ Neovim and do not publish or push it until Fabricio approves the preview.
 - `src/images/fabricio-green.png`: approved green portrait and hero brand cue.
 - `src/images/tshirt-demo.gif`: real computer vision output from the public
   T-shirt Vision project.
-- `src/images/linkedin-analytics-demo.gif`: illustrative English-label walkthrough
-  of visible text -> parser -> dated Pandas rows -> KNIME. Values are fictional;
-  published parser currently recognizes Spanish source headings.
+- `src/images/browser-automation-demo.gif`: 900 x 500 loop of seven real
+  WebDriver screenshots from the adapted Python/Helium run on SauceDemo.
+  It shows login, sorting, adding a product and opening the cart. It is a
+  documented adaptation of `web-automation`, not footage of its original
+  event-page script or a continuous screen recording.
 - `src/images/hockey-pipeline-demo.gif`: annotated code walkthrough of first-page
   HTML scrape -> Python records -> in-memory CSV/GCS -> BigQuery raw table. The
   two shown team rows come from the public sample page; cloud steps are from
   `main.py`, not a verified cloud recording.
-- `tools/generate_linkedin_demo.py` and `tools/generate_hockey_demo.py`: reproduce
-  the two explanatory GIFs using Pillow.
-- `work/`: three case pages documenting scope and limits. Public repositories
-  are linked in each case page; avoid claims beyond their committed code.
+- `tools/capture_browser_automation.py`, `tools/browser-automation-demo.md` and
+  `tools/browser-automation-requirements.txt`: reproducible capture code,
+  provenance, dependencies and exact difference from the original script.
+- `tools/generate_hockey_demo.py`: reproduces the provisional Hockey GIF.
+- `work/`: three featured case pages (T-shirt vision, browser automation,
+  Hockey pipeline) documenting scope and limits. Avoid claims beyond code and
+  captured results.
 
 The booking button uses `https://calendar.app.google/RMEMLee7sZAS9edF8` for
 30-minute Wednesday and Friday slots in São Paulo time. Busy calendar events
@@ -47,31 +52,32 @@ block slots. The palette starts with forest `#172B1A`, paper `#F4F1EA`, leaf
 
 ## Review status and next visual iteration
 
-The T-shirt computer vision footage is the visual direction Fabri likes. The
-LinkedIn and Hockey GIFs are **provisional**: Fabri finds their diagram-like
-style too artificial and wants footage of an actual browser automation,
-scraping, parsing and data processing run. Do not treat these two assets as
-approved. The next tasks are in his personal Trello board:
+The T-shirt computer vision footage is the visual direction Fabri likes.
+Case 02 now has a real captured Helium/Edge headless run on public SauceDemo,
+but Fabri has not reviewed its integrated appearance. The Hockey GIF in case
+03 remains **provisional**: Fabri wants real footage of scraping, parsing and
+data processing rather than a diagram. The related tasks are in his Trello:
 
-- Case 02, including a review of the existing `web-automation` demo video:
+- Case 02, captured adaptation awaiting visual review:
   https://trello.com/c/sNnasHwn
 - Case 03, with a real public scrape and the last verified pipeline output:
   https://trello.com/c/XZ2zeQhE
 
-The public `web-automation` repo has a real 1:17 demo at
+The public `web-automation` repo has an original 1:17 video at
 https://www.youtube.com/watch?v=04j1dgv_5Ro. Its Python/Helium script opens a
-configured page, clicks event filters/tabs and enters a search; it has no
-result assertions and is UI automation/QA, not a data pipeline. Its committed
-`config.ini` points to a placeholder URL and its README references a missing
-example config, so the repo needs cleanup before being claimed as a
-reproducible case. The ~00:38-00:43 browser segment may yield real footage,
-but verify the visible interaction in any eventual crop before labeling it.
+configured events page, clicks filters/tabs and enters a search; it has no
+result assertions and is UI automation, not a data pipeline. Its committed
+`config.ini` is a placeholder. The new portfolio capture uses the same Helium
+approach but changes the target/actions to SauceDemo and adds assertions for
+sort order, cart badge and cart content. Read the capture note before editing
+the case copy; never attribute its SauceDemo actions to original `main.py`.
 
 The Figma file has four boards with editable foundations, desktop/mobile
 applications, case treatments and source-media posters. Allo Variable is the
 canonical site font; it was unavailable in the Figma editor, so editable text
-there currently uses Inter with Allo metrics documented. The two provisional
-GIFs appear as static source frames in Figma. The Figma Starter tool limit
+there currently uses Inter with Allo metrics documented. Figma's case 02 poster
+and the Joplin note still refer to the earlier LinkedIn draft; update them
+when UI work is allowed again. The Figma Starter tool limit
 prevented a final screenshot after placing the posters; visually check the
 applications board and correct a slight crop at the bottom booking CTA when
 Figma editing is available again.

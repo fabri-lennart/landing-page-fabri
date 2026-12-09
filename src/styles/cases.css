@@ -38,8 +38,8 @@
 .case-art-frame.case-art-frame--capture { display: block; min-height: 0; padding: 0; background: #102016; }
 .case-capture-link { display: block; }
 .case-capture-link img { display: block; width: 100%; height: auto; object-fit: contain; }
-.case-art-frame.case-art-frame--linkedin { display: block; min-height: 0; padding: 0; background: #dfe8da; }
-.case-art-frame--linkedin img { display: block; width: 100%; aspect-ratio: 9 / 5; height: auto; object-fit: contain; }
+.case-art-frame.case-art-frame--browser { display: block; min-height: 0; padding: 0; background: #dfe8da; }
+.case-art-frame--browser img { display: block; width: 100%; aspect-ratio: 9 / 5; height: auto; object-fit: contain; }
 .case-art-frame--code { display: block; min-height: 0; padding: 0; background: var(--paper); color: var(--forest-deep); }
 .case-code { max-width: 100%; margin: 0; padding: clamp(20px, 2.3vw, 32px); overflow-x: auto; color: var(--forest-deep); font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace; font-size: clamp(12px, .95vw, 14px); line-height: 1.6; tab-size: 4; }
 .case-code code { font: inherit; }

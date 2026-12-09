@@ -1,0 +1,3 @@
+helium==7.0.4
+selenium==4.54.0
+Pillow==12.3.0
