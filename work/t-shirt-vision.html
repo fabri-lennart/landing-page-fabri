@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102316">
+  <meta name="description" content="T-Shirt Vision by Fabricio Lennart detects and tracks shirts in conveyor footage, counts line crossings and records events in SQLite. Includes a real project demo and validation limits.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Automated counting with computer vision — Fabricio Lennart">
+  <meta property="og:description" content="YOLOv8 detection, ByteTrack tracking, line-crossing counts and SQLite events in a local computer vision project.">
+  <title>Computer Vision for Automated Counting — Fabricio Lennart</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../src/fonts/AlloVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../src/styles/site.css">
+  <link rel="stylesheet" href="../src/styles/cases.css">
+</head>
+<body class="case-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="case-header" id="top">
+    <div class="wrap case-header-inner">
+      <a class="case-brand" href="../index.html" aria-label="Fabricio Lennart, home"><span>FL<span class="case-brand-mark">.</span></span><span class="case-brand-role">Data &amp; AI Engineer</span></a>
+      <nav class="case-nav" aria-label="Main navigation"><a href="../index.html#work">Work</a><a href="../index.html#approach">Approach</a><a href="../index.html#about">About</a></nav>
+      <a class="case-header-cta" href="../index.html#contact">Let's talk <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="wrap case-hero-inner">
+        <div>
+          <p class="case-breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../index.html#work">Work</a><span aria-hidden="true">/</span><span>Computer vision</span></p>
+          <span class="case-kicker">Applied vision / Local prototype</span>
+          <h1 id="case-title">Automated counting<br><em>with computer vision.</em></h1>
+          <p class="case-hero-lead">A YOLOv8 detector and ByteTrack follow T-shirts in conveyor footage. A tracked shirt is counted when it crosses the white line; the event is saved in SQLite.</p>
+          <div class="case-hero-actions">
+            <a class="case-primary-link" href="https://github.com/fabri-lennart/t-shirt-vision" target="_blank" rel="noopener noreferrer">Explore the repository <span aria-hidden="true">↗</span></a>
+            <a class="case-quiet-link" href="#context">Read the case <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <div class="case-hero-art">
+          <p class="case-art-label"><span>02 / Real project demo</span><span>Conveyor video preview</span></p>
+          <figure class="case-art-frame case-art-frame--demo">
+            <img src="../src/images/tshirt-demo.gif" alt="Project demo showing T-shirts tracked on a conveyor and counted as they cross a white line" loading="eager">
+          </figure>
+          <p class="case-art-note">Actual preview from the public repository. The source annotations come from the T-shirt Counts dataset, exported under CC BY 4.0.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-facts" aria-label="Project facts">
+      <dl class="wrap case-facts-list">
+        <div><dt>Detection</dt><dd>One T-shirt class</dd></div>
+        <div><dt>Count rule</dt><dd>One crossing per tracked ID</dd></div>
+        <div><dt>Event store</dt><dd>SQLite across runs</dd></div>
+      </dl>
+    </section>
+
+    <section class="case-section" id="context" aria-labelledby="context-title">
+      <div class="wrap case-section-inner">
+        <p class="case-section-number">01 / Context</p>
+        <div>
+          <h2 id="context-title">A count tied to a visible event.</h2>
+          <p>Detecting a shirt in a frame is different from counting a garment that has passed a point. This project makes the count rule explicit: a tracked detection must cross the white line, and the same tracker ID cannot add another count during that run.</p>
+          <div class="case-split">
+            <div><h3>The question</h3><p>How can a conveyor video produce a count that a person can inspect, with each increment attached to a tracked crossing?</p></div>
+            <div><h3>My role</h3><p>I prepared the annotations, trained the single-class detector and built the local application that tracks garments, records crossings and displays the counts.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section case-section--tint" aria-labelledby="decisions-title">
+      <div class="wrap case-section-inner">
+        <p class="case-section-number">02 / Decisions</p>
+        <div>
+          <h2 id="decisions-title">Detection, tracking and counting stay separate.</h2>
+          <p>The workflow keeps a visible boundary between what the model detects, which object the tracker follows and when the counter changes.</p>
+          <div class="case-decisions">
+            <article class="case-decision"><span>01 / DETECT</span><h3>One garment class</h3><p>YOLOv8 is trained to recognize T-shirts. The importer converts polygon annotations into detection boxes and reserves the final segment of the source video for validation.</p></article>
+            <article class="case-decision"><span>02 / TRACK</span><h3>An ID before a count</h3><p>ByteTrack associates detections across frames. The app watches each tracked item against the line and allows one increment per tracker ID during a run.</p></article>
+            <article class="case-decision"><span>03 / RECORD</span><h3>Two totals, one event store</h3><p>The visible run count starts over when the app restarts. SQLite keeps crossing events so the cumulative total can persist across runs.</p></article>
+          </div>
+          <ul class="case-tech" aria-label="Technologies"><li>Python</li><li>YOLOv8</li><li>ByteTrack</li><li>SQLite</li><li>OpenCV</li><li>PyTorch</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="scope-title">
+      <div class="wrap case-section-inner">
+        <p class="case-section-number">03 / Evidence &amp; limits</p>
+        <div>
+          <h2 id="scope-title">A working demo with a narrow validation set.</h2>
+          <p>The repository includes a preview and full sample video, the local run instructions and code for training, tracking, line counting and writing crossing events to SQLite. The model weights are kept locally and are not committed; the README explains how to reproduce training.</p>
+          <div class="case-note"><strong>What the reported model metrics cover</strong><p>The README reports precision 1.000, recall 0.979 and mAP50 0.986 on seven reserved frames from the same source video. Those figures do not establish performance on new footage. Independent videos, lighting, garment types and conveyor speeds remain to be tested.</p></div>
+          <a class="case-source-link" href="https://github.com/fabri-lennart/t-shirt-vision/blob/main/README.md" target="_blank" rel="noopener noreferrer">Read the demo and validation notes <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="case-next" aria-label="Next project"><div class="wrap case-next-inner"><div><p class="case-next-label">Next project / Data pipeline</p><a href="linkedin-analytics.html">A browser-to-KNIME data pipeline</a></div><span class="case-next-arrow" aria-hidden="true">↗</span></div></nav>
+    <section class="case-close" aria-labelledby="close-title"><div class="wrap case-close-inner"><div><p class="case-kicker">Continue the conversation</p><h2 id="close-title">Have a data problem worth solving?</h2></div><div class="case-close-links"><a class="case-primary-link" href="../index.html#contact">Get in touch <span aria-hidden="true">↗</span></a><a class="case-quiet-link" href="../index.html#work">Back to selected work <span aria-hidden="true">↗</span></a></div></div></section>
+  </main>
+
+  <footer class="case-footer"><div class="wrap case-footer-inner"><strong>Fabricio Lennart<span class="case-brand-mark">.</span></strong><span>Data &amp; AI engineering, grounded in real work.</span><a href="https://github.com/fabri-lennart" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="../privacy.html">Privacy</a><a href="../src/fonts/OFL.txt">Allo font license</a></div></footer>
+</body>
+</html>

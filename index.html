@@ -1,23 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="service" data-site-kind="other">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a0a0c">
-  <meta name="description" content="Meet Fabricio Lennart, an AI engineer working across computer vision, agents, data engineering, and automation. Experience, languages, and the problems that interest him.">
-  <meta property="og:title" content="Fabricio Lennart — AI Engineer">
-  <meta property="og:description" content="Computer vision, agents, and data engineering for the real world.">
-  <meta property="og:image" content="https://fabri-lennart.github.io/landing-page-fabri/src/images/fabricio.png">
+  <meta name="page-type" content="service">
+  <meta name="site-kind" content="other">
+  <meta name="theme-color" content="#172b1a">
+  <meta name="description" content="Fabricio Lennart builds data pipelines, analytics and applied AI systems for real operational decisions. Explore selected work and book a conversation.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fabricio Lennart — Data & AI Engineer">
+  <meta property="og:description" content="Data pipelines, analytics and applied AI built for real operational decisions.">
+  <meta property="og:image" content="https://fabri-lennart.github.io/landing-page-fabri/src/images/fabricio-green.png">
   <meta property="og:url" content="https://fabri-lennart.github.io/landing-page-fabri/">
-  <title>Fabricio Lennart — AI Engineer</title>
+  <title>Fabricio Lennart — Data & AI Engineer</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="preload" href="src/media/hero.webp" as="image">
-  <link rel="stylesheet" href="src/styles/site.css?v=20261104-5">
-  <script src="src/javascript/site.js?v=20261104-5" defer></script>
-  <script type="text/javascript">
+  <link rel="preload" href="src/fonts/AlloVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="src/images/fabricio-green.png" as="image">
+  <link rel="stylesheet" href="src/styles/site.css">
+  <script src="src/javascript/site.js" defer></script>
+  <script>
     (function(c,l,a,r,i,t,y){
       if (location.hostname === "localhost" || location.hostname === "127.0.0.1") return;
       c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -28,42 +29,224 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="page-progress" aria-hidden="true"></div>
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a class="wordmark" href="#top" aria-label="Fabricio Lennart, back to top">Fabricio Lennart <span>/ AI Engineer</span></a>
-      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
-      <nav class="site-nav" id="site-nav" aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#field-notes">Field notes</a><a href="#focus">Focus</a><a class="nav-contact" href="mailto:fabrilennart@gmail.com?subject=Hello%20Fabricio">Get in touch ↗</a></nav>
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top" aria-label="Fabricio Lennart, back to top">
+        <span class="wordmark-mark" aria-hidden="true">FL<span>.</span></span>
+        <span class="wordmark-name">Fabricio Lennart<small>Data & AI Engineer</small></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#approach">Approach</a>
+        <a href="#experience">Experience</a>
+        <a href="#about">About</a>
+      </nav>
+      <button class="header-booking" type="button" data-booking-open aria-haspopup="dialog" aria-controls="booking-dialog">
+        <img src="src/images/fabricio-green.png" alt="" width="44" height="44">
+        <span><strong>Book a call</strong><small>30 minutes · with Fabricio</small></span>
+        <span class="booking-arrow" aria-hidden="true">↗</span>
+      </button>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span>
+      </button>
     </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" inert>
+      <a href="#work">Work</a>
+      <a href="#approach">Approach</a>
+      <a href="#experience">Experience</a>
+      <a href="#about">About</a>
+      <button type="button" data-booking-open>Book a call <span aria-hidden="true">↗</span></button>
+    </nav>
   </header>
 
   <main id="main">
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <video class="hero-video" id="hero-video" muted playsinline autoplay loop preload="metadata" poster="src/media/hero.webp" aria-hidden="true"><source src="src/media/hero.mp4" type="video/mp4"></video>
-      <div class="hero-tint" aria-hidden="true"></div><div class="hero-vision" aria-hidden="true"><div class="hero-track hero-track-one"><span>PERSON 01</span></div><div class="hero-track hero-track-two"><span>PERSON 02</span></div><div class="hero-track hero-track-three"><span>PERSON 03</span></div><div class="hero-vision-label">ILLUSTRATIVE DETECTION <i></i> PEDESTRIAN FLOW</div></div>
-      <div class="shell hero-inner">
-        <div class="hero-main">
-          <p class="eyebrow hero-eyebrow">Fabricio Lennart / AI Engineer</p>
-          <h1 id="hero-title"><span>I make AI</span><span>useful in the</span><span>real world<span class="violet">.</span></span></h1>
-          <p class="hero-description">I work at the intersection of data engineering, computer vision, agents, and automation. I care about what happens after a model leaves the notebook.</p>
-          <div class="hero-actions"><a class="button button-light" href="#about">Get to know me <span aria-hidden="true">↓</span></a><a class="hero-link" href="#field-notes">See the work in motion ↗</a></div>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy" data-enter>
+          <p class="eyebrow hero-eyebrow"><span class="status-dot" aria-hidden="true"></span> Data engineering · Analytics · Applied AI</p>
+          <h1 id="hero-title">I build data<br>systems teams<br>can <em>trust.</em></h1>
+          <p class="hero-description">I turn fragmented data into useful analytics, dependable pipelines and applied AI workflows. My work connects the technical details to the decisions people make every day.</p>
+          <div class="hero-actions">
+            <button class="button button-cream" type="button" data-booking-open>Book a call <span aria-hidden="true">↗</span></button>
+            <a class="text-link hero-work-link" href="#work">Explore selected work <span aria-hidden="true">↘</span></a>
+          </div>
         </div>
-        <div class="hero-bottom"><div class="hero-identity"><img src="src/images/fabricio.png" alt="Portrait of Fabricio Lennart" width="58" height="58"><span>Fabricio Lennart<small>Engineer · Builder · Problem solver</small></span></div><div class="hero-controls"><span>REAL WORLD / REAL SIGNALS</span><button id="motion-toggle" type="button" aria-pressed="false">Pause film Ⅱ</button></div></div>
+        <div class="hero-portrait" data-enter>
+          <img src="src/images/fabricio-green.png" alt="Portrait of Fabricio Lennart outdoors against green foliage" width="1254" height="1254" fetchpriority="high">
+          <div class="portrait-stamp" aria-hidden="true"><span>FABRICIO</span><span>LENNART</span></div>
+        </div>
+      </div>
+      <div class="wrap hero-proof">
+        <p>Currently at <strong>Holley</strong></p>
+        <p>Previously <strong>Analytics Team Leader</strong></p>
+        <p>Working in <strong>Spanish · English · Portuguese</strong></p>
       </div>
     </section>
 
-    <section class="film-rail" aria-label="Real world scenes"><div class="rail-track"><figure class="rail-frame rail-one"><img src="src/media/restaurant.webp" alt="People dining in a real restaurant" loading="lazy"><figcaption>Observe the environment</figcaption></figure><figure class="rail-frame rail-two"><img src="src/media/station.webp" alt="Vehicles at a real fuel station" loading="lazy"><figcaption>Understand the pattern</figcaption></figure><figure class="rail-frame rail-three"><img src="src/media/hero.webp" alt="People and traffic moving through a city at night" loading="lazy"><figcaption>Make the next decision clearer</figcaption></figure></div></section>
+    <section class="work-section section-light" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="section-intro">
+          <p class="eyebrow">01 / Selected work</p>
+          <div>
+            <h2 id="work-title">The work behind<br>the words.</h2>
+            <p>Three public builds with working code and a clear scope: a vision counter, an analytics scraper and a cloud data pipeline. Open each case for the decisions behind it.</p>
+          </div>
+        </div>
 
-    <section class="about-section shell" id="about" aria-labelledby="about-title"><div class="section-heading reveal"><span class="eyebrow">01 / About me</span><h2 id="about-title">Curious by default.<br><span>Practical by design.</span></h2></div><div class="about-grid"><figure class="about-photo reveal"><img src="src/images/fabricio.png" alt="Fabricio Lennart smiling" width="400" height="400" loading="lazy"><figcaption>HELLO, I'M FABRICIO.</figcaption></figure><div class="about-copy reveal"><p>I started in analytics and data engineering, learning how to turn fragmented information into something a team can trust. That foundation shapes how I approach applied AI today.</p><p>I’m especially interested in systems that understand the physical world: what a camera can reveal about a queue, how an agent can use the right context, and how a workflow can turn a signal into a useful decision.</p><dl class="about-facts"><div><dt>Languages</dt><dd>Spanish <small>native</small> · English <small>C1</small> · Portuguese <small>B2</small></dd></div><div><dt>Education</dt><dd>Software Engineering · Jala University<br>Economics · San Simón University</dd></div><div><dt>Certifications</dt><dd>Tableau Certified Data Analyst<br>Salesforce Data Cloud Consultant</dd></div></dl></div></div></section>
+        <article class="project project-featured">
+          <div class="project-visual vision-visual">
+            <div class="visual-top"><span>01 / COMPUTER VISION</span><span>WORKING VIDEO DEMO</span></div>
+            <div class="vision-demo"><img src="src/images/tshirt-demo.gif" alt="Conveyor video with tracked T-shirts and a white counting line" loading="lazy"></div>
+            <div class="visual-bottom"><span>Video tracking</span><span>Line crossing</span><span>SQLite event log</span></div>
+          </div>
+          <div class="project-copy">
+            <div class="project-meta"><span>01 / Applied AI</span><span>Public code and demo</span></div>
+            <h3>Automated counting<br>with computer vision.</h3>
+            <p>A YOLOv8 model and ByteTrack follow garments in a conveyor video. Each line crossing updates a live count and writes an event to SQLite. The project includes a reproducible training path and a sample demo.</p>
+            <ul class="project-tags" aria-label="Technologies"><li>Python</li><li>YOLOv8</li><li>ByteTrack</li><li>SQLite</li></ul>
+            <div class="project-links"><a class="project-link" href="work/t-shirt-vision.html">Read the case <span aria-hidden="true">↗</span></a><a class="project-source" href="https://github.com/fabri-lennart/t-shirt-vision" target="_blank" rel="noopener noreferrer">View source ↗</a></div>
+          </div>
+        </article>
 
-    <section class="experience-section shell" id="experience" aria-labelledby="experience-title"><div class="section-heading reveal"><span class="eyebrow">02 / Experience</span><h2 id="experience-title">The path that<br><span>got me here.</span></h2><p>From analytics to data infrastructure to applied AI.</p></div><div class="career-list reveal"><article class="career-entry"><div class="career-meta"><span class="career-date">2026 — NOW</span><span class="career-place">United States / company base</span></div><div><h3>Data Analyst <span>at Holley</span></h3><p>Working with Power BI and Python to make operational data easier to use.</p></div><span class="career-number">01</span></article><article class="career-entry"><div class="career-meta"><span class="career-date">2025 — 2026</span><span class="career-place">Mexico / company base</span></div><div><h3>Data Specialist <span>at Orange Digital CX</span></h3><p>Built batch and real-time Salesforce Data Cloud pipelines across GCP, S3, and Snowflake.</p></div><span class="career-number">02</span></article><article class="career-entry"><div class="career-meta"><span class="career-date">2024 — 2025</span><span class="career-place">Argentina / company base</span></div><div><h3>Data Analytics Team Leader <span>at Shinko-IT</span></h3><p>Led analytics delivery, BI reporting, and predictive modeling with Tableau, Power BI, SQL, and Python.</p></div><span class="career-number">03</span></article><article class="career-entry"><div class="career-meta"><span class="career-date">2024</span><span class="career-place">Bolivia / company base</span></div><div><h3>Analytics Engineer <span>at Performma</span></h3><p>Built Tableau dashboards and prepared trusted data with SQL and Python.</p></div><span class="career-number">04</span></article><article class="career-entry"><div class="career-meta"><span class="career-date">2023 — 2024</span><span class="career-place">Mexico / company base</span></div><div><h3>Tableau Instructor <span>at DataBoosters</span></h3><p>Taught Tableau, data preparation, and visual storytelling through practical projects.</p></div><span class="career-number">05</span></article></div><a class="experience-link" href="https://www.linkedin.com/in/fabricio-lennart/" target="_blank" rel="noopener noreferrer">Full experience on LinkedIn ↗</a></section>
+        <article class="project project-reverse">
+          <div class="project-visual linkedin-visual">
+            <div class="visual-top"><span>02 / DATA PIPELINE</span><span>ANIMATED PARSER WALKTHROUGH</span></div>
+            <div class="linkedin-demo"><img src="src/images/linkedin-analytics-demo.gif" alt="Animated walkthrough: visible page text is parsed into dated Pandas rows and handed to a KNIME table; sample labels and values are illustrative" width="900" height="500" loading="lazy"></div>
+            <div class="visual-bottom"><span>Visible page data</span><span>Structured rows</span><span>KNIME table</span></div>
+          </div>
+          <div class="project-copy">
+            <div class="project-meta"><span>02 / Data pipeline</span><span>Public browser automation</span></div>
+            <h3>A browser-to-KNIME<br>data pipeline.</h3>
+            <p>Playwright reads visible audience percentages. The script parses each section and category into dated Pandas rows, then hands the table to KNIME for analysis.</p>
+            <ul class="project-tags" aria-label="Technologies"><li>Python</li><li>Playwright</li><li>Pandas</li><li>KNIME</li></ul>
+            <div class="project-links"><a class="project-link" href="work/linkedin-analytics.html">Read the case <span aria-hidden="true">↗</span></a><a class="project-source" href="https://github.com/fabri-lennart/linkedin-analytics-scraper" target="_blank" rel="noopener noreferrer">View source ↗</a></div>
+          </div>
+        </article>
 
-    <section class="field-section" id="field-notes" aria-labelledby="field-title"><div class="shell field-heading reveal"><span class="eyebrow">03 / Field notes</span><h2 id="field-title">The world is full<br><span>of useful signals.</span></h2><p>These filmed scenes are illustrative. They show the kinds of problems I think about, not client deployments or live model output.</p></div><div class="story-track" id="story-track"><div class="story-pin"><video class="story-video active" data-film="restaurant" muted playsinline preload="auto" poster="src/media/restaurant.webp" aria-hidden="true"><source src="src/media/restaurant.mp4" type="video/mp4"></video><video class="story-video" data-film="station" muted playsinline preload="auto" poster="src/media/station.webp" aria-hidden="true"><source src="src/media/station.mp4" type="video/mp4"></video><div class="story-tint" aria-hidden="true"></div><div class="vision-overlay" aria-hidden="true"><div class="vision-layer active" data-overlay="restaurant"><div class="track-box track-person person-one"><span>PERSON 01</span></div><div class="track-box track-person person-two"><span>PERSON 02</span></div><div class="track-box track-person person-three"><span>PERSON 03</span></div><div class="vision-readout"><small>SIMULATED TRACKS / DINING</small><strong><span data-metric="restaurant-count">06</span> people in view</strong><span>Longest wait <b data-metric="restaurant-time">03:48</b></span></div></div><div class="vision-layer" data-overlay="station"><div class="track-box track-car car-one"><span>VEHICLE 01</span></div><div class="track-box track-car car-two"><span>VEHICLE 02</span></div><div class="vision-readout"><small>SIMULATED TRACKS / FORECOURT</small><strong><span data-metric="station-count">03</span> cars in queue</strong><span>Longest dwell <b data-metric="station-time">04:22</b></span></div></div></div><div class="story-chrome"><span>FABRICIO / FIELD NOTES</span><span id="story-count">01 / 03</span></div><div class="story-progress" aria-hidden="true"><span id="story-progress-fill"></span></div><span class="story-source">ILLUSTRATIVE FOOTAGE · NO LIVE INFERENCE</span></div><div class="story-copy"><article class="story-step" data-film="restaurant"><div class="step-inner"><span class="eyebrow">01 / Observe</span><h3>What changes in a room before anyone notices?</h3><p>In a restaurant, people arrive, wait, move, and leave. A useful vision system would need to understand that flow before it could help a team respond.</p></div></article><article class="story-step" data-film="station"><div class="step-inner"><span class="eyebrow">02 / Interpret</span><h3>How long is a car actually waiting?</h3><p>At a fuel station, counting cars is only the beginning. The question is whether dwell time and queue movement reveal a problem worth acting on.</p></div></article><article class="story-step" data-film="station"><div class="step-inner"><span class="eyebrow">03 / Act</span><h3>The signal needs somewhere to go.</h3><p>An agent can bring the right context to a person: what changed, why it matters, and what action may help. The human stays in control.</p></div></article></div></div></section>
+        <article class="project project-compact">
+          <div class="project-visual hockey-visual">
+            <div class="visual-top"><span>03 / WEB SCRAPING</span><span>ANIMATED CODE WALKTHROUGH</span></div>
+            <div class="hockey-demo"><img src="src/images/hockey-pipeline-demo.gif" alt="Animated walkthrough of the implemented Hockey Teams pipeline: scrape HTML team rows, write a CSV to Google Cloud Storage and load a BigQuery raw table" width="900" height="500" loading="lazy"></div>
+            <div class="visual-bottom"><span>HTML table</span><span>CSV in GCS</span><span>BigQuery raw table</span></div>
+          </div>
+          <div class="project-copy">
+            <div class="project-meta"><span>03 / Web scraping</span><span>Public extraction pipeline</span></div>
+            <h3>Web scraping into<br>a cloud warehouse.</h3>
+            <p>Python reads the first page of a public hockey table with Playwright, turns rows into CSV, uploads it to Cloud Storage and loads a BigQuery raw table.</p>
+            <ul class="project-tags" aria-label="Technologies"><li>Python</li><li>Playwright</li><li>GCS</li><li>BigQuery</li></ul>
+            <div class="project-links"><a class="project-link" href="work/hockey-pipeline.html">Read the case <span aria-hidden="true">↗</span></a><a class="project-source" href="https://github.com/fabri-lennart/Hockey-Teams-ELT-Pipeline" target="_blank" rel="noopener noreferrer">View source ↗</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
 
-    <section class="focus-section shell" id="focus" aria-labelledby="focus-title"><div class="section-heading reveal"><span class="eyebrow">04 / What I work with</span><h2 id="focus-title">Engineering across<br><span>the whole system.</span></h2></div><div class="focus-list"><article class="focus-row reveal"><span>01</span><div><h3>Computer vision</h3><p>Images and video as operational data, from detection and OCR to review workflows.</p><small>Python · OpenCV · Tesseract · EasyOCR</small></div></article><article class="focus-row reveal"><span>02</span><div><h3>Agents & orchestration</h3><p>Context, tools, and human approval designed around a real task.</p><small>LangGraph · LangChain · OpenAI Agents SDK</small></div></article><article class="focus-row reveal"><span>03</span><div><h3>Data foundations</h3><p>Pipelines and analytics that make AI systems reliable enough to use.</p><small>SQL · GCP · Snowflake · Salesforce Data Cloud · dbt</small></div></article></div><div class="stack-block reveal"><div class="stack-intro"><span class="eyebrow">The toolkit</span><h3>Tools I build with.</h3><p>From the data layer to models, services, and delivery.</p></div><div class="stack-groups"><div class="stack-group"><span>VISION & AI</span><div class="stack-tools"><div><img src="src/images/tech/python.svg" alt="" loading="lazy">Python</div><div><img src="src/images/tech/opencv.svg" alt="" loading="lazy">OpenCV</div><div><img src="src/images/tech/tesseract-ocr.svg" alt="" loading="lazy">Tesseract</div><div><img src="src/images/tech/langchain.svg" alt="" loading="lazy">LangChain</div></div></div><div class="stack-group"><span>DATA & ANALYTICS</span><div class="stack-tools"><div><img src="src/images/tech/sql.svg" alt="" loading="lazy">SQL</div><div><img src="src/images/tech/snowflake.svg" alt="" loading="lazy">Snowflake</div><div><img src="src/images/tech/googlecloud.svg" alt="" loading="lazy">Google Cloud</div><div><img src="src/images/tech/dbt.svg" alt="" loading="lazy">dbt</div><div><img src="src/images/tech/powerbi.svg" alt="" loading="lazy">Power BI</div><div><img src="src/images/tech/tableau.svg" alt="" loading="lazy">Tableau</div></div></div><div class="stack-group"><span>SHIPPING</span><div class="stack-tools"><div><img src="src/images/tech/fastapi.svg" alt="" loading="lazy">FastAPI</div><div><img src="src/images/tech/docker.svg" alt="" loading="lazy">Docker</div><div><img src="src/images/tech/git.svg" alt="" loading="lazy">Git</div></div></div></div></div></section>
+    <section class="statement-section" aria-labelledby="statement-title">
+      <div class="wrap statement-inner">
+        <p class="eyebrow">What I believe</p>
+        <h2 id="statement-title">A useful system connects<br><span>the data, the decision</span><br>and the person using it.</h2>
+      </div>
+    </section>
 
-    <section class="contact-section" id="contact" aria-labelledby="contact-title"><div class="shell contact-inner reveal"><span class="eyebrow">05 / Get in touch</span><h2 id="contact-title">Now you know<br>a bit about me<span class="violet">.</span></h2><p>If my experience is relevant to your team, I’d be glad to talk.</p><div class="contact-actions"><a class="button button-light" href="mailto:fabrilennart@gmail.com?subject=Hello%20Fabricio">Email me ↗</a><a href="https://www.linkedin.com/in/fabricio-lennart/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a></div></div></section>
+    <section class="approach-section section-light" id="approach" aria-labelledby="approach-title">
+      <div class="wrap">
+        <div class="section-intro">
+          <p class="eyebrow">02 / How I work</p>
+          <div>
+            <h2 id="approach-title">From signal<br>to working system.</h2>
+            <p>I work across the whole path: understanding the question, building the data foundation and making the result usable by a team.</p>
+          </div>
+        </div>
+        <div class="capability-list">
+          <article class="capability"><span class="capability-number">01</span><div><h3>Build the data foundation</h3><p>Collect, clean and model data so that the next layer has something dependable to stand on.</p></div><span class="capability-detail">Pipelines / SQL / Cloud</span></article>
+          <article class="capability"><span class="capability-number">02</span><div><h3>Make the pattern visible</h3><p>Turn data into reporting and analysis that a team can read, question and use.</p></div><span class="capability-detail">Analytics / BI / Measurement</span></article>
+          <article class="capability"><span class="capability-number">03</span><div><h3>Apply AI with a clear role</h3><p>Explore vision and agent workflows around a defined task, useful context and human review.</p></div><span class="capability-detail">Vision / Agents / Automation</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="experience-section" id="experience" aria-labelledby="experience-title">
+      <div class="wrap">
+        <div class="section-intro section-intro-dark">
+          <p class="eyebrow">03 / Experience</p>
+          <div>
+            <h2 id="experience-title">Built through<br>real teams and roles.</h2>
+            <p>My path runs through analytics leadership, data platforms and hands-on delivery.</p>
+          </div>
+        </div>
+        <div class="experience-list">
+          <article class="experience-item"><span>2026 — Now</span><div><h3>Data Analyst <span>· Holley</span></h3><p>Operational reporting and analysis with Power BI and Python.</p></div><span>01</span></article>
+          <article class="experience-item"><span>2025 — 2026</span><div><h3>Data Specialist <span>· Orange Digital CX</span></h3><p>Batch and real-time Salesforce Data Cloud pipelines across GCP, S3 and Snowflake.</p></div><span>02</span></article>
+          <article class="experience-item"><span>2024 — 2025</span><div><h3>Data Analytics Team Leader <span>· Shinko-IT</span></h3><p>Led analytics delivery, BI reporting and predictive modeling.</p></div><span>03</span></article>
+          <article class="experience-item"><span>2024</span><div><h3>Analytics Engineer <span>· Performma</span></h3><p>Prepared data with SQL and Python and built Tableau dashboards.</p></div><span>04</span></article>
+          <article class="experience-item"><span>2023 — 2024</span><div><h3>Tableau Instructor <span>· DataBoosters</span></h3><p>Taught data preparation and visual storytelling through practical projects.</p></div><span>05</span></article>
+        </div>
+        <a class="text-link experience-link" href="https://www.linkedin.com/in/fabricio-lennart/" target="_blank" rel="noopener noreferrer">See full experience on LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="about-section section-light" id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div>
+          <p class="eyebrow">04 / About Fabricio</p>
+          <h2 id="about-title">Curious about<br>the details.<br><span>Focused on the result.</span></h2>
+        </div>
+        <div class="about-body">
+          <p>I started in analytics and data engineering, where I learned to make fragmented information useful to a team. That foundation shapes the way I approach applied AI today.</p>
+          <p>I’m interested in what happens after a model leaves the notebook: the data it receives, the context it needs, the way a person reviews its output and the decision it helps them make.</p>
+          <dl class="about-facts">
+            <div><dt>Languages</dt><dd>Spanish · English · Portuguese</dd></div>
+            <div><dt>Education</dt><dd>Software Engineering, Jala University<br>Economics, San Simón University</dd></div>
+            <div><dt>Certifications</dt><dd>Tableau Certified Data Analyst<br>Salesforce Data Cloud Consultant</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div>
+          <p class="eyebrow">05 / Let's talk</p>
+          <h2 id="contact-title">Have a data problem<br>worth solving<span>?</span></h2>
+          <p>Tell me about the team, the system or the question in front of you. We can use a short call to see where I can help.</p>
+          <div class="contact-actions">
+            <button class="button button-cream" type="button" data-booking-open>Book a call <span aria-hidden="true">↗</span></button>
+            <a class="text-link" href="mailto:fabrilennart@gmail.com?subject=Hello%20Fabricio">Prefer email? Write to me <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="contact-note"><span>01 / Start with a conversation</span><strong>30 minutes<br>with Fabricio.</strong><p>A practical discussion about a role, a project or a podcast conversation.</p></div>
+      </div>
+    </section>
   </main>
-  <footer class="site-footer"><div class="shell footer-inner"><span>© <span id="year">2026</span> Fabricio Lennart</span><div><a href="https://www.linkedin.com/in/fabricio-lennart/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/fabri-lennart" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="MEDIA_CREDITS.md">Footage credits</a><a href="https://clarity.microsoft.com/privacy" target="_blank" rel="noopener noreferrer">Analytics & privacy ↗</a></div><a href="#top">Back to top ↑</a></div></footer>
+
+  <footer class="site-footer">
+    <div class="wrap footer-main">
+      <a class="footer-wordmark" href="#top">Fabricio Lennart<span>.</span></a>
+      <p>Data & AI engineering, grounded in real work.</p>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/fabricio-lennart/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href="https://github.com/fabri-lennart" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="mailto:fabrilennart@gmail.com?subject=Hello%20Fabricio">Email ↗</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom"><span>© <span id="year">2026</span> Fabricio Lennart</span><a href="privacy.html">Privacy</a><a href="src/fonts/OFL.txt">Allo font license</a><a href="#top">Back to top ↑</a></div>
+  </footer>
+
+  <dialog class="booking-dialog" id="booking-dialog" aria-labelledby="booking-title">
+    <div class="booking-panel">
+      <button class="dialog-close" type="button" data-booking-close aria-label="Close booking form">×</button>
+      <div class="dialog-identity"><img src="src/images/fabricio-green.png" alt="" width="54" height="54"><p><strong>Fabricio Lennart</strong><span>Data & AI Engineer</span></p></div>
+      <p class="eyebrow">Start a conversation</p>
+      <h2 id="booking-title">Book a call.</h2>
+      <p class="dialog-lead">A focused 30-minute conversation about your team, a project, an opportunity or a podcast.</p>
+      <dl class="booking-facts">
+        <div><dt>Duration</dt><dd>30 minutes</dd></div>
+        <div><dt>Available</dt><dd>Wednesdays &amp; Fridays</dd></div>
+        <div><dt>Where</dt><dd>Google Meet</dd></div>
+      </dl>
+      <a class="button button-forest booking-schedule" href="https://calendar.app.google/RMEMLee7sZAS9edF8" target="_blank" rel="noopener noreferrer">Pick a day and time <span aria-hidden="true">↗</span></a>
+      <p class="booking-status">Google Calendar shows available times and asks what you would like to discuss.</p>
+      <a class="dialog-email" href="mailto:fabrilennart@gmail.com?subject=Hello%20Fabricio">I’d rather write directly ↗</a>
+    </div>
+  </dialog>
 </body>
 </html>

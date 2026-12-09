@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102316">
+  <meta name="description" content="A Python data pipeline by Fabricio Lennart that extracts hockey team rows from the first HTML page with Playwright, uploads CSV to Cloud Storage and loads a BigQuery raw table.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Web scraping into a cloud warehouse — Fabricio Lennart">
+  <meta property="og:description" content="A three-step Python pipeline from browser extraction to Cloud Storage CSV and a BigQuery raw table.">
+  <title>Web Scraping to BigQuery — Fabricio Lennart</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../src/fonts/AlloVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../src/styles/site.css">
+  <link rel="stylesheet" href="../src/styles/cases.css">
+</head>
+<body class="case-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="case-header" id="top">
+    <div class="wrap case-header-inner">
+      <a class="case-brand" href="../index.html" aria-label="Fabricio Lennart, home"><span>FL<span class="case-brand-mark">.</span></span><span class="case-brand-role">Data &amp; AI Engineer</span></a>
+      <nav class="case-nav" aria-label="Main navigation"><a href="../index.html#work">Work</a><a href="../index.html#approach">Approach</a><a href="../index.html#about">About</a></nav>
+      <a class="case-header-cta" href="../index.html#contact">Let's talk <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="wrap case-hero-inner">
+        <div>
+          <p class="case-breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../index.html#work">Work</a><span aria-hidden="true">/</span><span>Web scraping</span></p>
+          <span class="case-kicker">Web scraping / Cloud data loading</span>
+          <h1 id="case-title">Web scraping into<br><em>a cloud warehouse.</em></h1>
+          <p class="case-hero-lead">Python reads team rows from the first page of an HTML table with Playwright, writes a CSV to Cloud Storage and loads that file into a BigQuery raw table.</p>
+          <div class="case-hero-actions">
+            <a class="case-primary-link" href="https://github.com/fabri-lennart/Hockey-Teams-ELT-Pipeline" target="_blank" rel="noopener noreferrer">Explore the repository <span aria-hidden="true">↗</span></a>
+            <a class="case-quiet-link" href="#context">Read the case <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <div class="case-hero-art">
+          <p class="case-art-label"><span>Animated code walkthrough · main.py</span><a href="https://github.com/fabri-lennart/Hockey-Teams-ELT-Pipeline/blob/main/main.py" target="_blank" rel="noopener noreferrer">Open source ↗</a></p>
+          <div class="case-art-frame case-art-frame--demo">
+            <img src="../src/images/hockey-pipeline-demo.gif" width="900" height="500" alt="Animated walkthrough of the implemented functions: scrape a hockey teams HTML table, upload a CSV to Google Cloud Storage and load a BigQuery raw table" loading="eager" decoding="async">
+          </div>
+          <p class="case-art-note">The source rows are from the <a href="https://www.scrapethissite.com/pages/forms/" target="_blank" rel="noopener noreferrer">public sample page ↗</a>. The animation explains the published code path, not a recorded cloud run. The repository has no scheduler or Cloud Run deployment configuration.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-facts" aria-label="Project facts">
+      <dl class="wrap case-facts-list">
+        <div><dt>Source</dt><dd>First HTML page</dd></div>
+        <div><dt>Landing format</dt><dd>CSV in Cloud Storage</dd></div>
+        <div><dt>Destination</dt><dd>BigQuery raw table</dd></div>
+      </dl>
+    </section>
+
+    <section class="case-section" id="context" aria-labelledby="context-title">
+      <div class="wrap case-section-inner">
+        <p class="case-section-number">01 / Context</p>
+        <div>
+          <h2 id="context-title">A traceable route from a page to a table.</h2>
+          <p>The project uses a public hockey teams table to demonstrate a basic data engineering path. The source lives in HTML; the pipeline extracts its rows, preserves a CSV copy in Cloud Storage and sends that file to a raw table in BigQuery.</p>
+          <div class="case-split">
+            <div><h3>The question</h3><p>How does a browser-extracted table move into a cloud warehouse while leaving the raw file available to inspect?</p></div>
+            <div><h3>My role</h3><p>I wrote the Python functions for browser extraction, CSV upload and BigQuery loading, plus the Dockerfile and project setup for local runs.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section case-section--tint" aria-labelledby="decisions-title">
+      <div class="wrap case-section-inner">
+        <p class="case-section-number">02 / Decisions</p>
+        <div>
+          <h2 id="decisions-title">Keep the raw path visible.</h2>
+          <p>The code separates the source read, the file upload and the warehouse load into three functions. Each step leaves a clear artifact or destination.</p>
+          <div class="case-decisions">
+            <article class="case-decision"><span>01 / BROWSER</span><h3>Extract the table</h3><p>Playwright opens the source page and reads the team rows and cells from its HTML. The implemented function does not paginate.</p></article>
+            <article class="case-decision"><span>02 / FILE</span><h3>Land a CSV</h3><p>Pandas serializes the extracted records in memory. The CSV is uploaded to a Cloud Storage object before the warehouse load begins.</p></article>
+            <article class="case-decision"><span>03 / WAREHOUSE</span><h3>Load the raw table</h3><p>A BigQuery load job reads the GCS URI with CSV autodetection. The current configuration overwrites the raw table on each run.</p></article>
+          </div>
+          <ul class="case-tech" aria-label="Technologies"><li>Python</li><li>Playwright</li><li>Pandas</li><li>Google Cloud Storage</li><li>BigQuery</li><li>Docker</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="scope-title">
+      <div class="wrap case-section-inner">
+        <p class="case-section-number">03 / Scope</p>
+        <div>
+          <h2 id="scope-title">The code implements one pass through the pipeline.</h2>
+          <p>The repository's <code>main.py</code> defines extraction, storage and loading. It targets the first HTML page and a BigQuery raw table. The Dockerfile packages the application for a local container run.</p>
+          <div class="case-note"><strong>Boundary of this case</strong><p>The current code does not implement pagination, a scheduler or a Cloud Run deployment. It also does not include downstream SQL transformations. The README describes some of those as a broader architecture; this case reflects what the published code actually does.</p></div>
+          <a class="case-source-link" href="https://github.com/fabri-lennart/Hockey-Teams-ELT-Pipeline/blob/main/main.py" target="_blank" rel="noopener noreferrer">Inspect the pipeline code <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="case-next" aria-label="Next project"><div class="wrap case-next-inner"><div><p class="case-next-label">Next project / Applied vision</p><a href="t-shirt-vision.html">Automated counting with computer vision</a></div><span class="case-next-arrow" aria-hidden="true">↗</span></div></nav>
+    <section class="case-close" aria-labelledby="close-title"><div class="wrap case-close-inner"><div><p class="case-kicker">Continue the conversation</p><h2 id="close-title">Have a data problem worth solving?</h2></div><div class="case-close-links"><a class="case-primary-link" href="../index.html#contact">Get in touch <span aria-hidden="true">↗</span></a><a class="case-quiet-link" href="../index.html#work">Back to selected work <span aria-hidden="true">↗</span></a></div></div></section>
+  </main>
+
+  <footer class="case-footer"><div class="wrap case-footer-inner"><strong>Fabricio Lennart<span class="case-brand-mark">.</span></strong><span>Data &amp; AI engineering, grounded in real work.</span><a href="https://github.com/fabri-lennart" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="../privacy.html">Privacy</a><a href="../src/fonts/OFL.txt">Allo font license</a></div></footer>
+</body>
+</html>

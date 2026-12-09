@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102316">
+  <meta name="description" content="A public case study of Fabricio Lennart's Python workflow that turns visible LinkedIn audience demographics into a KNIME table.">
+  <meta property="og:title" content="A browser-to-KNIME data pipeline — Fabricio Lennart">
+  <meta property="og:description" content="A small browser automation bridge from visible demographic percentages to structured rows for analysis.">
+  <title>Browser-to-KNIME Data Pipeline — Fabricio Lennart</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../src/fonts/AlloVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../src/styles/site.css">
+  <link rel="stylesheet" href="../src/styles/cases.css">
+</head>
+<body class="case-page linkedin-case-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="case-header" id="top">
+    <div class="wrap case-header-inner">
+      <a class="case-brand" href="../index.html" aria-label="Fabricio Lennart, home"><span>FL<span class="case-brand-mark">.</span></span><span class="case-brand-role">Data &amp; AI Engineer</span></a>
+      <nav class="case-nav" aria-label="Main navigation"><a href="../index.html#work">Work</a><a href="../index.html#approach">Approach</a><a href="../index.html#about">About</a></nav>
+      <a class="case-header-cta" href="../index.html#contact">Let's talk <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="wrap case-hero-inner">
+        <div>
+          <p class="case-breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../index.html#work">Work</a><span aria-hidden="true">/</span><span>Data pipeline</span></p>
+          <span class="case-kicker">Browser extraction / KNIME data pipeline</span>
+          <h1 id="case-title">A browser-to-KNIME<br><em>data pipeline.</em></h1>
+          <p class="case-hero-lead">A Python workflow reads the demographic breakdown visible in LinkedIn Analytics, structures the percentages and passes the rows into KNIME for further analysis.</p>
+          <div class="case-hero-actions">
+            <a class="case-primary-link" href="https://github.com/fabri-lennart/linkedin-analytics-scraper" target="_blank" rel="noopener noreferrer">Explore the public code <span aria-hidden="true">↗</span></a>
+            <a class="case-quiet-link" href="https://www.youtube.com/watch?v=4qg-EOIwD8s" target="_blank" rel="noopener noreferrer">Original walkthrough <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="case-hero-art">
+          <p class="case-art-label"><span>Animated parser walkthrough</span><span>Translated sample labels</span></p>
+          <figure class="case-art-frame case-art-frame--linkedin">
+            <img src="../src/images/linkedin-analytics-demo.gif" width="900" height="500" alt="Looping walkthrough of visible page text, section and percentage parsing, dated Pandas rows and KNIME output; translated labels and fictional values" loading="eager" decoding="async">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-facts" aria-label="Project facts">
+      <dl class="wrap case-facts-list">
+        <div><dt>Input</dt><dd>Visible LinkedIn demographics</dd></div>
+        <div><dt>Method</dt><dd>Playwright + Pandas</dd></div>
+        <div><dt>Output</dt><dd>KNIME table</dd></div>
+      </dl>
+    </section>
+
+    <section class="case-section" id="context" aria-labelledby="context-title">
+      <div class="wrap case-section-inner">
+        <p class="case-section-number">01 / Context</p>
+        <div>
+          <h2 id="context-title">A useful breakdown was trapped in a browser view.</h2>
+          <p>LinkedIn Analytics presents audience categories such as job title, location, industry and seniority as percentage lists. This project turns those visible lists into rows that can be examined with the rest of a personal analytics workflow.</p>
+          <div class="case-split">
+            <div><h3>The question</h3><p>Can the demographic percentages shown on the page be collected into a table without copying each category by hand?</p></div>
+            <div><h3>My role</h3><p>I wrote the Python script, its browser steps and the extraction logic, then connected the resulting DataFrame to a KNIME output table.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section case-section--tint" aria-labelledby="decisions-title">
+      <div class="wrap case-section-inner">
+        <p class="case-section-number">02 / How it works</p>
+        <div>
+          <h2 id="decisions-title">From visible text to structured rows.</h2>
+          <p>The script is deliberately narrow: open the analytics view, read the displayed categories and hand the result to the analysis tool.</p>
+          <div class="case-decisions">
+            <article class="case-decision"><span>01 / BROWSER</span><h3>Open the analytics page</h3><p>Playwright launches a visible Chromium browser and navigates to LinkedIn Analytics. The run supports manual sign-in when needed.</p></article>
+            <article class="case-decision"><span>02 / EXTRACTION</span><h3>Recognize the lists</h3><p>The script reads the page text, finds Spanish demographic section labels and records category names, percentages and an extraction timestamp.</p></article>
+            <article class="case-decision"><span>03 / HANDOFF</span><h3>Send rows to KNIME</h3><p>Pandas structures the extracted records. A KNIME Python Script node receives the DataFrame as a table for downstream analysis.</p></article>
+          </div>
+          <ul class="case-tech" aria-label="Technologies"><li>Python</li><li>Playwright</li><li>Pandas</li><li>KNIME</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="scope-title">
+      <div class="wrap case-section-inner">
+        <p class="case-section-number">03 / Scope</p>
+        <div>
+          <h2 id="scope-title">A focused, manually run automation.</h2>
+          <p>The public repository contains one script intended to run inside a KNIME Python Script node. It uses the text visible in an authenticated browser session, not an official LinkedIn API. It has no scheduler or automated test suite.</p>
+          <p>Because the parser looks for specific Spanish labels in the page text, changes to LinkedIn’s layout or language can require updates. The output is a table for analysis, not a claim of complete or continuous data collection.</p>
+          <div class="case-note"><strong>About the visual</strong><p>The looping example translates source labels into English and uses fictional names and percentages. The published parser currently matches Spanish labels; the public code shows its exact behavior.</p></div>
+          <a class="case-source-link" href="https://github.com/fabri-lennart/linkedin-analytics-scraper" target="_blank" rel="noopener noreferrer">Explore the public code <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="case-next" aria-label="Next project"><div class="wrap case-next-inner"><div><p class="case-next-label">Next project / Web scraping</p><a href="hockey-pipeline.html">Web scraping into a cloud warehouse</a></div><span class="case-next-arrow" aria-hidden="true">↗</span></div></nav>
+    <section class="case-close" aria-labelledby="close-title"><div class="wrap case-close-inner"><div><p class="case-kicker">Continue the conversation</p><h2 id="close-title">Have a data problem worth solving?</h2></div><div class="case-close-links"><a class="case-primary-link" href="../index.html#contact">Get in touch <span aria-hidden="true">↗</span></a><a class="case-quiet-link" href="../index.html#work">Back to selected work <span aria-hidden="true">↗</span></a></div></div></section>
+  </main>
+
+  <footer class="case-footer"><div class="wrap case-footer-inner"><strong>Fabricio Lennart<span class="case-brand-mark">.</span></strong><span>Data &amp; AI engineering, grounded in real work.</span><a href="https://github.com/fabri-lennart" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="../privacy.html">Privacy</a><a href="../src/fonts/OFL.txt">Allo font license</a></div></footer>
+</body>
+</html>
