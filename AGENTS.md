@@ -9,6 +9,10 @@ Neovim and do not publish or push it until Fabricio approves the preview.
   `eb31e94642584e529fa25422151a6f9a`). It contains the brand rules, booking
   setup, project evidence, Figma link and the current handoff.
 - **Figma Design:** https://www.figma.com/design/rWYpxQPa7cEyMAqCAhtHTj
+  - Foundations: https://www.figma.com/design/rWYpxQPa7cEyMAqCAhtHTj?node-id=2-32
+  - Applications: https://www.figma.com/design/rWYpxQPa7cEyMAqCAhtHTj?node-id=3-2
+  - Selected work: https://www.figma.com/design/rWYpxQPa7cEyMAqCAhtHTj?node-id=4-2
+  - Production assets: https://www.figma.com/design/rWYpxQPa7cEyMAqCAhtHTj?node-id=5-2
 - **Canonical code:** this repo on branch `codex/portfolio-rebrand`. The original
   checkout is `D:\Personal\projects\landing-page-fabri`; this isolated worktree
   is `C:\Users\fabri\.codex\worktrees\portfolio-rebrand\landing-page-fabri`.
@@ -40,6 +44,28 @@ The booking button uses `https://calendar.app.google/RMEMLee7sZAS9edF8` for
 30-minute Wednesday and Friday slots in São Paulo time. Busy calendar events
 block slots. The palette starts with forest `#172B1A`, paper `#F4F1EA`, leaf
 `#C7D6A9`, moss `#6A7F30` and ink `#111015`; use the exact tokens in `site.css`.
+
+## Review status and next visual iteration
+
+The T-shirt computer vision footage is the visual direction Fabri likes. The
+LinkedIn and Hockey GIFs are **provisional**: Fabri finds their diagram-like
+style too artificial and wants footage of an actual browser automation,
+scraping, parsing and data processing run. Do not treat these two assets as
+approved. The next tasks are in his personal Trello board:
+
+- Case 02, including a review of the existing `web-automation` demo video:
+  https://trello.com/c/sNnasHwn
+- Case 03, with a real public scrape and the last verified pipeline output:
+  https://trello.com/c/XZ2zeQhE
+
+The Figma file has four boards with editable foundations, desktop/mobile
+applications, case treatments and source-media posters. Allo Variable is the
+canonical site font; it was unavailable in the Figma editor, so editable text
+there currently uses Inter with Allo metrics documented. The two provisional
+GIFs appear as static source frames in Figma. The Figma Starter tool limit
+prevented a final screenshot after placing the posters; visually check the
+applications board and correct a slight crop at the bottom booking CTA when
+Figma editing is available again.
 
 No private client project, data, screenshot, code or result belongs in this
 public portfolio. Keep the site English-language; illustrative visuals must
