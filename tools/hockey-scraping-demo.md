@@ -1,12 +1,20 @@
 # Hockey scraping GIF — real source and local CSV
 
-`src/images/hockey-scraping-real-demo.gif` (900 × 500) uses screenshots from a
-real headless Edge + Playwright run. The first three stages show the public
-[Scrape This Site hockey table](https://www.scrapethissite.com/pages/forms/):
-the source page, DOM rows selected with `tr.team`, and a parsed row. Green row
-highlights are temporary annotations applied to that real page for the GIF.
-The last stage is a browser view of values **read back from the CSV that the
-script just wrote locally**. It displays six of the nine CSV columns.
+`src/images/hockey-scraping-dataframe-demo.gif` (900 × 435, close to the
+computer-vision case's 676 × 326 ratio) uses screenshots and literal output
+from a real headless Edge + Playwright run. Its four distinct stages are:
+
+1. The public [Scrape This Site hockey table](https://www.scrapethissite.com/pages/forms/).
+2. A uniformly scaled screenshot of the real table with selected DOM rows,
+   beside the **actual parsed Python dictionary** for its first row. The
+   green row highlights are temporary annotations applied to the page.
+3. An HTML table produced by `df.to_html()` from the actual 25 × 9 Pandas
+   DataFrame. The frame displays six of its nine columns.
+4. Literal CSV lines read from the file written locally by this run, after
+   `pd.read_csv()` verifies its 25 × 9 shape and first row.
+
+The browser states are genuine; the GIF is an edited sequence of captured
+states and data output, rather than continuous screen video.
 
 ## Relation to the public project
 
@@ -17,8 +25,9 @@ script just wrote locally**. It displays six of the nine CSV columns.
   source, but the published `main.py` does not traverse additional pages.
 - Pandas writes those actual records to `hockey_teams.csv`. The capture script
   reads the file back and checks that it contains 25 rows × 9 columns, with
-  Boston Bruins / 1990 / 44 wins in the first row. The HTML preview is
-  generated from that read-back data, not hand-written example teams.
+  Boston Bruins / 1990 / 44 wins in the first row. The DataFrame view comes
+  from the in-memory `df`; the CSV view comes from the read-back file. Neither
+  uses hand-written example teams.
 - The public project's GCS and BigQuery functions are **not run** in this
   capture. The GIF must not imply a completed cloud load or production run.
 
@@ -33,9 +42,9 @@ python tools\capture_hockey_scraping.py
 ```
 
 Playwright launches the installed Edge browser in headless mode (no visible
-window). The command regenerates `src/images/hockey-scraping-real-demo.gif`.
-It stores `hockey_teams.csv`, `hockey_teams_preview.html`, raw screenshots,
-annotated frames and `run-report.json` locally under
+window). The command regenerates `src/images/hockey-scraping-dataframe-demo.gif`.
+It stores `hockey_teams.csv`, HTML previews, raw screenshots, annotated frames
+and `run-report.json` locally under
 `tools/.hockey-scraping-capture/`; do not stage this local evidence directory.
 
 The report records the public HTTP response, first-page row count, all nine

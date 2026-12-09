@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102316">
-  <meta name="description" content="A recorded Playwright scrape of a public hockey table into structured rows and a local CSV, with the repository's cloud loading code explained separately.">
+  <meta name="description" content="A recorded Playwright scrape of a public hockey table into 25 parsed rows, a Pandas DataFrame and a verified local CSV; cloud loading code is explained separately.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Web scraping into structured rows — Fabricio Lennart">
-  <meta property="og:description" content="A real browser extraction of a public HTML table into records and a local CSV; cloud loading remains a separate code path.">
+  <meta property="og:description" content="A real browser extraction from public HTML to parsed records, a Pandas DataFrame and a local CSV read back for verification.">
   <title>Web Scraping into Structured Rows — Fabricio Lennart</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../src/fonts/AlloVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,16 +31,16 @@
           <p class="case-breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../index.html#work">Work</a><span aria-hidden="true">/</span><span>Web scraping</span></p>
           <span class="case-kicker">Web scraping / data extraction</span>
           <h1 id="case-title">Web scraping into<br><em>structured rows.</em></h1>
-          <p class="case-hero-lead">Playwright reads the first page of a public hockey table. The recorded run follows its 25 HTML rows into parsed records and a local CSV written with Pandas; the repository's cloud loading functions are explained separately below.</p>
+          <p class="case-hero-lead">Playwright reads the first page of a public hockey table. The recorded run follows 25 HTML rows into parsed records, a 25 × 9 Pandas DataFrame and a local CSV read back for verification.</p>
           <div class="case-hero-actions">
             <a class="case-primary-link" href="https://github.com/fabri-lennart/Hockey-Teams-ELT-Pipeline" target="_blank" rel="noopener noreferrer">Explore the repository <span aria-hidden="true">↗</span></a>
             <a class="case-quiet-link" href="#context">Read the case <span aria-hidden="true">↓</span></a>
           </div>
         </div>
         <div class="case-hero-art">
-          <p class="case-art-label"><span>Recorded public scrape</span><a href="https://github.com/fabri-lennart/Hockey-Teams-ELT-Pipeline/blob/main/main.py" target="_blank" rel="noopener noreferrer">Open source ↗</a></p>
+          <p class="case-art-label"><span>Recorded source → DataFrame → CSV</span><a href="https://github.com/fabri-lennart/Hockey-Teams-ELT-Pipeline/blob/main/main.py" target="_blank" rel="noopener noreferrer">Open source ↗</a></p>
           <div class="case-art-frame case-art-frame--demo case-art-frame--scraping">
-            <img src="../src/images/hockey-scraping-real-demo.gif" width="900" height="500" alt="Recorded browser run on a public hockey table, followed by parsed team rows and a local CSV preview" loading="eager" decoding="async">
+            <img src="../src/images/hockey-scraping-dataframe-demo.gif" width="900" height="435" alt="Recorded Playwright run: a public hockey table, parsed team rows, a real 25 by 9 Pandas DataFrame, and lines from a locally written and reread CSV" loading="eager" decoding="async">
           </div>
           <p class="case-art-note">The footage uses the <a href="https://www.scrapethissite.com/pages/forms/" target="_blank" rel="noopener noreferrer">public sample page ↗</a> and shows an executed local extraction. Cloud Storage and BigQuery are not shown as a live run.</p>
         </div>
@@ -50,7 +50,7 @@
     <section class="case-facts" aria-label="Project facts">
       <dl class="wrap case-facts-list">
         <div><dt>Source</dt><dd>First HTML page</dd></div>
-        <div><dt>Verified output</dt><dd>25 rows + local CSV</dd></div>
+        <div><dt>Verified output</dt><dd>25 × 9 DataFrame + CSV</dd></div>
         <div><dt>Cloud path in code</dt><dd>GCS → BigQuery raw table</dd></div>
       </dl>
     </section>
@@ -60,7 +60,7 @@
         <p class="case-section-number">01 / Context</p>
         <div>
           <h2 id="context-title">A traceable route from HTML to rows.</h2>
-          <p>The project uses a public hockey teams table to demonstrate a basic data engineering path. The source lives in HTML. The recorded run extracts its rows into Python records and a local CSV; the published code also defines a Cloud Storage upload and BigQuery load.</p>
+          <p>The project uses a public hockey teams table to demonstrate a basic data engineering path. The source lives in HTML. The recorded run parses its rows into Python records, constructs a Pandas DataFrame, then writes and rereads a local CSV. The published code also defines a Cloud Storage upload and BigQuery load.</p>
           <div class="case-split">
             <div><h3>The question</h3><p>Can the fields on a public HTML table become consistent rows that are ready for a file or warehouse load?</p></div>
             <div><h3>My role</h3><p>I wrote the Python functions for browser extraction, CSV upload and BigQuery loading, plus the Dockerfile and project setup for local runs.</p></div>
@@ -74,10 +74,10 @@
         <p class="case-section-number">02 / Decisions</p>
         <div>
           <h2 id="decisions-title">Keep the source and output visible.</h2>
-          <p>The recording follows the steps that can be run without cloud credentials. The repository defines the later cloud stages as separate functions.</p>
+          <p>The recording follows the steps that can be run without cloud credentials: source table, parsed records, DataFrame and verified CSV. The repository defines the later cloud stages as separate functions.</p>
           <div class="case-decisions">
             <article class="case-decision"><span>01 / BROWSER</span><h3>Extract the table</h3><p>Playwright opens the source page and reads nine fields from each <code>tr.team</code> row on its first page. The function does not paginate.</p></article>
-            <article class="case-decision"><span>02 / LOCAL OUTPUT</span><h3>Inspect a CSV</h3><p>Pandas writes the extracted records to a local CSV for this recorded demonstration, so their nine columns and values can be checked without cloud access.</p></article>
+            <article class="case-decision"><span>02 / LOCAL OUTPUT</span><h3>Inspect the DataFrame</h3><p>Pandas constructs a 25 × 9 DataFrame from the parsed records, writes it to a local CSV, then reads the file back to check its shape and values.</p></article>
             <article class="case-decision"><span>03 / CLOUD CODE</span><h3>Load a raw table</h3><p>The repository's later functions serialize with Pandas, upload to GCS and configure a BigQuery CSV load with <code>WRITE_TRUNCATE</code>. This stage is not recorded.</p></article>
           </div>
           <ul class="case-tech" aria-label="Technologies"><li>Python</li><li>Playwright</li><li>Pandas</li><li>Google Cloud Storage</li><li>BigQuery</li><li>Docker</li></ul>
@@ -90,7 +90,7 @@
         <p class="case-section-number">03 / Scope</p>
         <div>
           <h2 id="scope-title">One public page, one verified local extract.</h2>
-          <p>The repository's <code>main.py</code> defines extraction, storage and loading, but the footage verifies only the public page scrape and local CSV. No cloud credentials or recorded GCS/BigQuery job are used in this visual.</p>
+          <p>The repository's <code>main.py</code> defines extraction, storage and loading, but the footage verifies only the public page scrape, DataFrame and local CSV. No cloud credentials or recorded GCS/BigQuery job are used in this visual.</p>
           <div class="case-note"><strong>Boundary of this case</strong><p>The published scraper reads the first page only. It has no pagination, scheduler, Cloud Run deployment configuration or downstream SQL transformations. The README describes a broader architecture; this case separates the executed extract from cloud code that has not been verified in this recording.</p></div>
           <a class="case-source-link" href="../tools/capture_hockey_scraping.py">Read the recorded demo script <span aria-hidden="true">↗</span></a>
         </div>

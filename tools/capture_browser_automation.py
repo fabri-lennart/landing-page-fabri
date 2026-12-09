@@ -10,11 +10,13 @@ after real Helium actions; no page or result is fabricated.
 from __future__ import annotations
 
 import json
+import hashlib
+import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageFont
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
@@ -32,6 +34,9 @@ OUT.mkdir(exist_ok=True)
 FOREST = "#172B1A"
 PAPER = "#F4F1EA"
 LEAF = "#C7D6A9"
+VIEWPORT = (900, 458)
+FRAME = (900, 435)
+GIF_NAME = "browser-automation-wide-demo.gif"
 
 
 def font(name: str, size: int) -> ImageFont.FreeTypeFont:
@@ -41,17 +46,25 @@ def font(name: str, size: int) -> ImageFont.FreeTypeFont:
 def frame_from_browser(driver: webdriver.Edge, index: int, label: str, code: str) -> Path:
     raw_path = OUT / f"{index:02d}-raw.png"
     driver.save_screenshot(str(raw_path))
+    return frame_from_raw(raw_path, index, label, code)
+
+
+def frame_from_raw(raw_path: Path, index: int, label: str, code: str) -> Path:
     raw = Image.open(raw_path).convert("RGB")
-    # 900 x 426 real browser pixels, letterboxed if Edge's viewport differs.
-    browser = ImageOps.pad(raw, (900, 426), color="#ffffff", method=Image.Resampling.LANCZOS)
-    canvas = Image.new("RGB", (900, 500), FOREST)
+    # Preserve native pixels: crop the real 900 x 458 screenshot to a wide
+    # 900 x 361 window, then frame it in the same ~2.07:1 format as case 01.
+    if raw.size != VIEWPORT:
+        raise RuntimeError(f"Expected browser screenshot {VIEWPORT}, got {raw.size}")
+    top = 15 if index in (4, 5, 6) else 0
+    browser = raw.crop((0, top, 900, top + 361))
+    canvas = Image.new("RGB", FRAME, FOREST)
     canvas.paste(browser, (0, 32))
     draw = ImageDraw.Draw(canvas)
     draw.text((18, 8), "BROWSER AUTOMATION", font=font("arialbd.ttf", 12), fill=PAPER)
     draw.text((882, 8), "PYTHON + HELIUM / SAUCEDEMO", font=font("arial.ttf", 11), fill=LEAF, anchor="ra")
-    draw.rectangle((0, 458, 900, 500), fill=FOREST)
-    draw.text((18, 468), f"{index:02d} / {label.upper()}", font=font("arialbd.ttf", 13), fill=LEAF)
-    draw.text((882, 468), code, font=font("consola.ttf", 12), fill=PAPER, anchor="ra")
+    draw.rectangle((0, 393, 900, 435), fill=FOREST)
+    draw.text((18, 403), f"{index:02d} / {label.upper()}", font=font("arialbd.ttf", 13), fill=LEAF)
+    draw.text((882, 403), code, font=font("consola.ttf", 12), fill=PAPER, anchor="ra")
     path = OUT / f"{index:02d}-frame.png"
     canvas.save(path, optimize=True)
     return path
@@ -65,6 +78,10 @@ def main() -> None:
     options.add_argument("--disable-notifications")
     driver = webdriver.Edge(options=options)
     driver.set_window_size(926, 598)
+    inner = driver.execute_script("return [window.innerWidth, window.innerHeight]")
+    if tuple(inner) != VIEWPORT:
+        driver.set_window_size(926 + VIEWPORT[0] - inner[0], 598 + VIEWPORT[1] - inner[1])
+    assert tuple(driver.execute_script("return [window.innerWidth, window.innerHeight]")) == VIEWPORT
     set_driver(driver)
     frames: list[Path] = []
     steps: list[dict[str, str]] = []
@@ -109,7 +126,7 @@ def main() -> None:
         record("Verify cart", 'assert cart contains "Sauce Labs Onesie"')
 
         images = [Image.open(path).convert("RGB").quantize(colors=96, method=Image.Quantize.FASTOCTREE) for path in frames]
-        gif_path = REPO / "src" / "images" / "browser-automation-demo.gif"
+        gif_path = REPO / "src" / "images" / GIF_NAME
         images[0].save(
             gif_path,
             save_all=True,
@@ -140,4 +157,30 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["--reframe-existing"]:
+        report = json.loads((OUT / "run-report.json").read_text(encoding="utf-8"))
+        frames = [
+            frame_from_raw(OUT / f"{i:02d}-raw.png", i, step["label"], step["code"])
+            for i, step in enumerate(report["steps"], start=1)
+        ]
+        assert len(frames) == 7
+        images = [Image.open(path).convert("RGB").quantize(colors=96, method=Image.Quantize.FASTOCTREE) for path in frames]
+        gif_path = REPO / "src" / "images" / GIF_NAME
+        images[0].save(
+            gif_path, save_all=True, append_images=images[1:],
+            duration=[850, 700, 700, 950, 950, 950, 1250],
+            loop=0, optimize=True, disposal=2,
+        )
+        (OUT / "wide-run-report.json").write_text(json.dumps({
+            "source": "Existing seven WebDriver screenshots from the verified SauceDemo run",
+            "source_report": "run-report.json",
+            "source_captured_at_utc": report["captured_at_utc"],
+            "reframed_at_utc": datetime.now(timezone.utc).isoformat(),
+            "new_browser_action_executed": False,
+            "raw_screenshot_sha256": {f"{i:02d}": hashlib.sha256((OUT / f"{i:02d}-raw.png").read_bytes()).hexdigest() for i in range(1, 8)},
+            "gif": str(gif_path), "gif_size": list(FRAME),
+            "gif_sha256": hashlib.sha256(gif_path.read_bytes()).hexdigest(),
+        }, indent=2), encoding="utf-8")
+        print(f"Reframed prior real capture: {gif_path} ({gif_path.stat().st_size} bytes)")
+    else:
+        main()

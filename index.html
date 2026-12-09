@@ -111,7 +111,7 @@
         <article class="project project-reverse">
           <div class="project-visual automation-visual">
             <div class="visual-top"><span>02 / BROWSER AUTOMATION</span><span>RECORDED ADAPTED RUN</span></div>
-            <div class="automation-demo"><img src="src/images/browser-automation-demo.gif" alt="Recorded Helium browser run on a public test shop: sign in, sort products and add one to the cart" width="900" height="500" loading="lazy"></div>
+            <div class="automation-demo"><img src="src/images/browser-automation-wide-demo.gif" alt="Recorded Helium browser run on a public test shop: sign in, sort products and add one to the cart" width="900" height="435" loading="lazy"></div>
             <div class="visual-bottom"><span>Sign in</span><span>Sort products</span><span>Add to cart</span></div>
           </div>
           <div class="project-copy">
@@ -126,13 +126,13 @@
         <article class="project project-compact">
           <div class="project-visual hockey-visual">
             <div class="visual-top"><span>03 / WEB SCRAPING</span><span>RECORDED EXTRACTION</span></div>
-            <div class="hockey-demo"><img src="src/images/hockey-scraping-real-demo.gif" alt="Recorded browser run on a public hockey table, followed by parsed team rows and a local CSV preview" width="900" height="500" loading="lazy"></div>
-            <div class="visual-bottom"><span>Public HTML</span><span>Parsed rows</span><span>Local CSV</span></div>
+            <div class="hockey-demo"><img src="src/images/hockey-scraping-dataframe-demo.gif" alt="Recorded Playwright run: a public hockey table, parsed team rows, a real 25 by 9 Pandas DataFrame, and lines from a locally written and reread CSV" width="900" height="435" loading="lazy"></div>
+            <div class="visual-bottom"><span>Public table</span><span>Pandas DataFrame</span><span>Verified CSV</span></div>
           </div>
           <div class="project-copy">
             <div class="project-meta"><span>03 / Web scraping</span><span>Recorded public extract</span></div>
             <h3>Web scraping into<br>structured rows.</h3>
-            <p>A Playwright run opens a public hockey table, extracts 25 team rows from its first page and writes a local CSV with Pandas. The repository also implements GCS upload and a BigQuery raw load; this loop shows the extract and local output.</p>
+            <p>Playwright extracts 25 team rows from a public table. Pandas builds a 25 × 9 DataFrame, writes a local CSV and reads it back. GCS and BigQuery loading exist in the repository code, outside this recorded run.</p>
             <ul class="project-tags" aria-label="Technologies"><li>Python</li><li>Playwright</li><li>Pandas</li><li>CSV</li></ul>
             <div class="project-links"><a class="project-link" href="work/hockey-pipeline.html">Read the case <span aria-hidden="true">↗</span></a><a class="project-source" href="https://github.com/fabri-lennart/Hockey-Teams-ELT-Pipeline" target="_blank" rel="noopener noreferrer">View source ↗</a></div>
           </div>

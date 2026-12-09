@@ -28,14 +28,16 @@ Neovim and do not publish or push it until Fabricio approves the preview.
 - `src/images/fabricio-green.png`: approved green portrait and hero brand cue.
 - `src/images/tshirt-demo.gif`: real computer vision output from the public
   T-shirt Vision project.
-- `src/images/browser-automation-demo.gif`: 900 x 500 loop of seven real
+- `src/images/browser-automation-wide-demo.gif`: 900 x 435 loop of seven real
   WebDriver screenshots from the adapted Python/Helium run on SauceDemo.
   It shows login, sorting, adding a product and opening the cart. It is a
   documented adaptation of `web-automation`, not footage of its original
   event-page script or a continuous screen recording.
-- `src/images/hockey-scraping-real-demo.gif`: 900 x 500 loop of four captured
-  browser states from a Playwright run on a public hockey table. It follows the
-  first HTML page through parsed rows to a locally written and reread CSV.
+- `src/images/hockey-scraping-dataframe-demo.gif`: 900 x 435 loop of four
+  captured browser states from a Playwright run on a public hockey table:
+  source HTML; parsed dictionaries from 25 rows and 9 fields; a real Pandas
+  DataFrame rendered with `df.to_html()`; and literal lines from a locally
+  written and reread CSV. The CSV was checked as 25 rows x 9 columns.
   GCS and BigQuery are implemented in the source repository but not run in this
   capture. Read `tools/hockey-scraping-demo.md` before changing its claims.
 - `tools/capture_browser_automation.py`, `tools/browser-automation-demo.md` and
@@ -55,16 +57,17 @@ block slots. The palette starts with forest `#172B1A`, paper `#F4F1EA`, leaf
 ## Review status and next visual iteration
 
 The T-shirt computer vision footage is the visual direction Fabri likes.
-Case 02 has a real captured Helium/Edge headless run on public SauceDemo. Fabri
-liked its integrated look and asked for the GIF to fill its media panel, so
-`.automation-demo` now uses the panel's full width. Case 03 replaces the
-provisional diagram with a real public scrape and verified local CSV. The
-two project grids give their visual panels a 1.3fr share; the media wrappers
-use the full inner width. The Hockey case removes the empty mobile frame gap.
-Fabri still needs to review the
-final case 03 and the wider case 02 before publishing. Tasks in Trello:
+Case 02 has a real captured Helium/Edge headless run on public SauceDemo; its
+seven original screenshots were reframed at native pixels into 900 x 435 after
+Fabri noticed deformation. Case 03 now shows a real public scrape, parsed
+dictionary, Pandas DataFrame and verified CSV rather than a repeated table
+view. All three work cards use the vision case's dark forest panel, 1.17fr
+visual column, 676:328 media frame, border and shadow. The two new GIFs retain
+their aspect ratio with `object-fit: contain`; the Hockey case removes the
+empty mobile frame gap. Fabri still needs to review both final GIFs and give
+an explicit OK before publishing. Tasks in Trello:
 
-- Case 02, captured adaptation awaiting final width review:
+- Case 02, captured adaptation awaiting final review:
   https://trello.com/c/sNnasHwn
 - Case 03, with a real public scrape and local CSV output:
   https://trello.com/c/XZ2zeQhE

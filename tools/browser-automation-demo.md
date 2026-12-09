@@ -1,11 +1,15 @@
 # Browser automation demo: provenance and reproduction
 
-`src/images/browser-automation-demo.gif` is a 900 × 500 animated capture of
+`src/images/browser-automation-wide-demo.gif` is a 900 × 435 animated capture of
 **real browser states** from a Python + Helium run in headless Microsoft Edge
 against [SauceDemo](https://www.saucedemo.com/), a public automation practice
 site. The GIF contains seven WebDriver screenshots after executed actions,
 with a small branded caption bar. It is not AI-generated artwork, and it is
-not continuous screen video.
+not continuous screen video. The wide version uses the seven raw screenshots
+from the earlier verified run, cropped at their native pixels to match the
+first portfolio case's ~2.07:1 frame. No non-uniform scaling or new browser
+actions were used in that reframe. `tools/.browser-automation-capture/wide-run-report.json`
+records the raw screenshot hashes and the new GIF hash.
 
 ## Relation to Fabricio's public repository
 
@@ -39,7 +43,10 @@ python tools\capture_browser_automation.py
 
 Selenium Manager downloads the matching EdgeDriver once and caches it under
 `SE_CACHE_PATH`. Edge is launched headless. The command writes the GIF to
-`src/images/browser-automation-demo.gif`, and local raw/annotated PNG frames
+`src/images/browser-automation-wide-demo.gif`, and local raw/annotated PNG frames
 plus `run-report.json` to `tools/.browser-automation-capture/`. Do not stage
 that local capture folder or the Selenium cache. The report records the
-executed steps, URLs, browser version, assertions and capture time.
+executed steps, URLs, browser version, assertions and capture time. If the raw
+screenshots from a prior run are present locally, `python
+tools\capture_browser_automation.py --reframe-existing` rebuilds only the wide
+GIF without a network request; it records that no new action was run.
