@@ -34,6 +34,7 @@
 .case-art-label a:hover { color: var(--paper); }
 .case-art-frame { min-height: 390px; display: grid; place-items: center; overflow: hidden; margin: 0; padding: clamp(18px, 2.5vw, 34px); border: 1px solid rgba(244, 241, 234, .24); border-radius: 8px; background: #1d3523; }
 .case-art-frame--demo { padding: 0; background: #102016; }
+.case-art-frame.case-art-frame--scraping { display: block; min-height: 0; }
 .case-art-frame--demo img { display: block; width: 100%; height: auto; max-height: 540px; object-fit: contain; }
 .case-art-frame.case-art-frame--capture { display: block; min-height: 0; padding: 0; background: #102016; }
 .case-capture-link { display: block; }

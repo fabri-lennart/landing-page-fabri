@@ -89,7 +89,7 @@
           <p class="eyebrow">01 / Selected work</p>
           <div>
             <h2 id="work-title">The work behind<br>the words.</h2>
-            <p>Three builds with working code and a clear scope: a vision counter, a recorded browser automation demo and a cloud data pipeline. Open each case for the decisions behind it.</p>
+            <p>Three builds with working code and a clear scope: a vision counter, a recorded browser automation demo and a verified web scrape. Open each case for the decisions behind it.</p>
           </div>
         </div>
 
@@ -125,15 +125,15 @@
 
         <article class="project project-compact">
           <div class="project-visual hockey-visual">
-            <div class="visual-top"><span>03 / WEB SCRAPING</span><span>ANIMATED CODE WALKTHROUGH</span></div>
-            <div class="hockey-demo"><img src="src/images/hockey-pipeline-demo.gif" alt="Animated walkthrough of the implemented Hockey Teams pipeline: scrape HTML team rows, write a CSV to Google Cloud Storage and load a BigQuery raw table" width="900" height="500" loading="lazy"></div>
-            <div class="visual-bottom"><span>HTML table</span><span>CSV in GCS</span><span>BigQuery raw table</span></div>
+            <div class="visual-top"><span>03 / WEB SCRAPING</span><span>RECORDED EXTRACTION</span></div>
+            <div class="hockey-demo"><img src="src/images/hockey-scraping-real-demo.gif" alt="Recorded browser run on a public hockey table, followed by parsed team rows and a local CSV preview" width="900" height="500" loading="lazy"></div>
+            <div class="visual-bottom"><span>Public HTML</span><span>Parsed rows</span><span>Local CSV</span></div>
           </div>
           <div class="project-copy">
-            <div class="project-meta"><span>03 / Web scraping</span><span>Public extraction pipeline</span></div>
-            <h3>Web scraping into<br>a cloud warehouse.</h3>
-            <p>Python reads the first page of a public hockey table with Playwright, turns rows into CSV, uploads it to Cloud Storage and loads a BigQuery raw table.</p>
-            <ul class="project-tags" aria-label="Technologies"><li>Python</li><li>Playwright</li><li>GCS</li><li>BigQuery</li></ul>
+            <div class="project-meta"><span>03 / Web scraping</span><span>Recorded public extract</span></div>
+            <h3>Web scraping into<br>structured rows.</h3>
+            <p>A Playwright run opens a public hockey table, extracts 25 team rows from its first page and writes a local CSV with Pandas. The repository also implements GCS upload and a BigQuery raw load; this loop shows the extract and local output.</p>
+            <ul class="project-tags" aria-label="Technologies"><li>Python</li><li>Playwright</li><li>Pandas</li><li>CSV</li></ul>
             <div class="project-links"><a class="project-link" href="work/hockey-pipeline.html">Read the case <span aria-hidden="true">↗</span></a><a class="project-source" href="https://github.com/fabri-lennart/Hockey-Teams-ELT-Pipeline" target="_blank" rel="noopener noreferrer">View source ↗</a></div>
           </div>
         </article>

@@ -33,14 +33,16 @@ Neovim and do not publish or push it until Fabricio approves the preview.
   It shows login, sorting, adding a product and opening the cart. It is a
   documented adaptation of `web-automation`, not footage of its original
   event-page script or a continuous screen recording.
-- `src/images/hockey-pipeline-demo.gif`: annotated code walkthrough of first-page
-  HTML scrape -> Python records -> in-memory CSV/GCS -> BigQuery raw table. The
-  two shown team rows come from the public sample page; cloud steps are from
-  `main.py`, not a verified cloud recording.
+- `src/images/hockey-scraping-real-demo.gif`: 900 x 500 loop of four captured
+  browser states from a Playwright run on a public hockey table. It follows the
+  first HTML page through parsed rows to a locally written and reread CSV.
+  GCS and BigQuery are implemented in the source repository but not run in this
+  capture. Read `tools/hockey-scraping-demo.md` before changing its claims.
 - `tools/capture_browser_automation.py`, `tools/browser-automation-demo.md` and
   `tools/browser-automation-requirements.txt`: reproducible capture code,
   provenance, dependencies and exact difference from the original script.
-- `tools/generate_hockey_demo.py`: reproduces the provisional Hockey GIF.
+- `tools/capture_hockey_scraping.py` and `tools/hockey-scraping-demo.md`:
+  reproducible first-page scraping capture, verification and provenance.
 - `work/`: three featured case pages (T-shirt vision, browser automation,
   Hockey pipeline) documenting scope and limits. Avoid claims beyond code and
   captured results.
@@ -53,14 +55,18 @@ block slots. The palette starts with forest `#172B1A`, paper `#F4F1EA`, leaf
 ## Review status and next visual iteration
 
 The T-shirt computer vision footage is the visual direction Fabri likes.
-Case 02 now has a real captured Helium/Edge headless run on public SauceDemo,
-but Fabri has not reviewed its integrated appearance. The Hockey GIF in case
-03 remains **provisional**: Fabri wants real footage of scraping, parsing and
-data processing rather than a diagram. The related tasks are in his Trello:
+Case 02 has a real captured Helium/Edge headless run on public SauceDemo. Fabri
+liked its integrated look and asked for the GIF to fill its media panel, so
+`.automation-demo` now uses the panel's full width. Case 03 replaces the
+provisional diagram with a real public scrape and verified local CSV. The
+two project grids give their visual panels a 1.3fr share; the media wrappers
+use the full inner width. The Hockey case removes the empty mobile frame gap.
+Fabri still needs to review the
+final case 03 and the wider case 02 before publishing. Tasks in Trello:
 
-- Case 02, captured adaptation awaiting visual review:
+- Case 02, captured adaptation awaiting final width review:
   https://trello.com/c/sNnasHwn
-- Case 03, with a real public scrape and the last verified pipeline output:
+- Case 03, with a real public scrape and local CSV output:
   https://trello.com/c/XZ2zeQhE
 
 The public `web-automation` repo has an original 1:17 video at
@@ -75,8 +81,8 @@ the case copy; never attribute its SauceDemo actions to original `main.py`.
 The Figma file has four boards with editable foundations, desktop/mobile
 applications, case treatments and source-media posters. Allo Variable is the
 canonical site font; it was unavailable in the Figma editor, so editable text
-there currently uses Inter with Allo metrics documented. Figma's case 02 poster
-and the Joplin note still refer to the earlier LinkedIn draft; update them
+there currently uses Inter with Allo metrics documented. Figma's case 02 and
+03 posters and the Joplin note still refer to earlier draft media; update them
 when UI work is allowed again. The Figma Starter tool limit
 prevented a final screenshot after placing the posters; visually check the
 applications board and correct a slight crop at the bottom booking CTA when
