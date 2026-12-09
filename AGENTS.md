@@ -64,8 +64,9 @@ dictionary, Pandas DataFrame and verified CSV rather than a repeated table
 view. All three work cards use the vision case's dark forest panel, 1.17fr
 visual column, 676:328 media frame, border and shadow. The two new GIFs retain
 their aspect ratio with `object-fit: contain`; the Hockey case removes the
-empty mobile frame gap. Fabri still needs to review both final GIFs and give
-an explicit OK before publishing. Tasks in Trello:
+empty mobile frame gap. Fabri approved the current visual version on
+2026-12-09 and authorized pushing it to main after the Microsoft Clarity
+check. Tasks in Trello:
 
 - Case 02, captured adaptation awaiting final review:
   https://trello.com/c/sNnasHwn
@@ -81,6 +82,13 @@ approach but changes the target/actions to SauceDemo and adds assertions for
 sort order, cart badge and cart content. Read the capture note before editing
 the case copy; never attribute its SauceDemo actions to original `main.py`.
 
+The existing Microsoft Clarity project ID is `vjuo3dwytd`, inherited from the
+previous live site. `src/javascript/clarity.js` loads this ID across the
+published HTML pages on `https://fabri-lennart.github.io` only; local previews
+do not send analytics. `src/javascript/site.js` adds booking and email events
+on the home page. Verify the same ID and all public page references if editing
+analytics in a later iteration.
+
 The Figma file has four boards with editable foundations, desktop/mobile
 applications, case treatments and source-media posters. Allo Variable is the
 canonical site font; it was unavailable in the Figma editor, so editable text
@@ -93,5 +101,5 @@ Figma editing is available again.
 
 No private client project, data, screenshot, code or result belongs in this
 public portfolio. Keep the site English-language; illustrative visuals must
-remain clearly marked. The local branch may be committed for review, but the
-user wants to give an explicit OK before the new version is pushed.
+remain clearly marked. Fabri gave publishing approval on 2026-12-09,
+contingent on retaining Microsoft Clarity.
