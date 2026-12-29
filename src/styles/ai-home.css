@@ -249,9 +249,23 @@
   gap: 19px;
 }
 .signal-proof:focus-within { --hero-copy-out: 0; }
-.signal-audience { display: grid; gap: 7px; justify-items: start; }
-.signal-audience strong { font-size: clamp(48px, 5.5vw, 84px); line-height: .89; letter-spacing: -.065em; }
-.signal-audience > span { color: #3d4936; font-size: clamp(14px, 1.15vw, 17px); font-weight: 650; }
+.signal-audience, .signal-tenure {
+  display: grid;
+  gap: 7px;
+  justify-items: start;
+  margin: 0;
+}
+.signal-audience > strong, .signal-tenure > strong {
+  font-size: clamp(48px, 5.5vw, 84px);
+  font-weight: 700;
+  line-height: .89;
+  letter-spacing: -.065em;
+}
+.signal-audience > span, .signal-tenure > span {
+  color: #3d4936;
+  font-size: clamp(14px, 1.15vw, 17px);
+  font-weight: 650;
+}
 .signal-open-source {
   display: flex;
   align-items: center;
@@ -697,9 +711,16 @@
   .signal-intro { width: min(59vw, 25svh, 220px); }
   .signal-hero .hero-description { margin-top: 18px; }
   .signal-hero .hero-actions { margin-top: 23px; gap: 11px; }
-  .signal-proof { grid-template-columns: auto 1fr; align-items: end; justify-self: start; width: 100%; margin-top: 7px; }
-  .signal-audience strong { font-size: 42px; }
-  .signal-open-source { justify-self: end; border-top: 0; }
+  .signal-proof {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    justify-self: start;
+    width: 100%;
+    gap: 10px 14px;
+    margin-top: 7px;
+  }
+  .signal-audience > strong, .signal-tenure > strong { font-size: 42px; }
+  .signal-open-source { grid-column: 1 / -1; gap: 7px; font-size: 14px; }
   .film-open { font-size: 12px; gap: 4px; }
   .automation-intro, .career-intro { grid-template-columns: 1fr; gap: 18px; }
   .automation-intro h2, .career-intro h2 { font-size: clamp(48px, 10.3vw, 68px); }
