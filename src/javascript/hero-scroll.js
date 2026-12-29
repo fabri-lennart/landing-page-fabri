@@ -3,7 +3,7 @@
   const stage = prologue?.querySelector('[data-hero-stage]');
   if (!stage) return;
 
-  const video = stage.querySelector('[data-hero-intro] video');
+  const videoFrame = stage.querySelector('[data-hero-intro-frame]');
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const tallEnough = matchMedia('(min-height: 620px)');
@@ -32,7 +32,7 @@
   }
 
   function configureMotion() {
-    const enabled = !reduced.matches && tallEnough.matches;
+    const enabled = !reduced.matches && tallEnough.matches && stage.offsetHeight <= innerHeight + 1;
     prologue.toggleAttribute('data-hero-motion', enabled);
     if (!enabled) {
       for (const property of ['--hero-copy-out', '--hero-title-out-first', '--hero-title-out-last']) {
@@ -44,32 +44,31 @@
   }
 
   function fitRoomToVideo() {
-    if (!video) return;
+    if (!videoFrame) return;
     const room = stage.getBoundingClientRect();
-    const frame = video.getBoundingClientRect();
+    const frame = videoFrame.getBoundingClientRect();
     if (!frame.width || !frame.height) return;
 
     stage.style.setProperty('--room-top', `${frame.top - room.top}px`);
     stage.style.setProperty('--room-height', `${frame.height}px`);
     stage.style.setProperty('--room-left', `${frame.left - room.left}px`);
-    stage.style.setProperty('--room-right', `${frame.right - room.left}px`);
+    stage.style.setProperty('--room-width', `${frame.width}px`);
   }
 
   function onResize() {
     fitRoomToVideo();
-    queue();
+    configureMotion();
   }
 
   if ('ResizeObserver' in window) {
     const observer = new ResizeObserver(onResize);
     observer.observe(stage);
-    if (video) observer.observe(video);
+    if (videoFrame) observer.observe(videoFrame);
   }
   addEventListener('scroll', queue, { passive: true });
   addEventListener('resize', onResize, { passive: true });
   document.addEventListener('visibilitychange', queue);
   reduced.addEventListener('change', configureMotion);
   tallEnough.addEventListener('change', configureMotion);
-  fitRoomToVideo();
-  configureMotion();
+  onResize();
 })();
