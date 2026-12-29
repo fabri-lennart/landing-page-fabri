@@ -124,7 +124,7 @@
   grid-area: intro;
   justify-items: center;
   justify-self: center;
-  width: min(100%, 45svh, calc((100svh - 165px) * .5625), 420px);
+  width: min(100%, 43svh, calc((100svh - 200px) * .5625), 400px);
   margin: 0;
 }
 
@@ -453,7 +453,7 @@
     gap: 17px;
     padding-block: 82px 26px;
   }
-  .signal-intro { width: min(62vw, 26svh, 230px); }
+  .signal-intro { width: min(59vw, 25svh, 220px); }
   .signal-hero .hero-description { margin-top: 18px; }
   .signal-hero .hero-actions { margin-top: 23px; gap: 11px; }
   .signal-foot { padding-block: 6px; }

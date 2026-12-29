@@ -5,8 +5,7 @@
   const video = intro.querySelector('video');
   const button = intro.querySelector('button');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let inFrame = !('IntersectionObserver' in window);
-  let triedAutoSound = false;
+  let inFrame = true;
   let playAttempt = 0;
   let pending = false;
 
@@ -44,7 +43,10 @@
   }
 
   function syncPlayback() {
-    if (!canPlayHere()) {
+    const visible = canPlayHere();
+    video.autoplay = visible && !reducedMotion.matches;
+
+    if (!visible) {
       interruptPlayback();
       video.pause();
       setSound(false);
@@ -60,13 +62,10 @@
     }
 
     if (pending || !video.paused) return;
-    const withSound = !triedAutoSound;
-    triedAutoSound = true;
-    play(withSound);
+    play(false);
   }
 
   function toggleSound() {
-    triedAutoSound = true;
     if (video.muted || video.paused) {
       play(true, true);
       return;
@@ -94,9 +93,9 @@
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
-      inFrame = entry.intersectionRatio >= .2;
+      inFrame = entry.intersectionRatio >= .01;
       syncPlayback();
-    }, { threshold: .2 }).observe(intro);
+    }, { threshold: .01 }).observe(video);
   }
 
   document.addEventListener('visibilitychange', syncPlayback);
