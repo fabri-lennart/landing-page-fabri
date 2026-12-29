@@ -56,23 +56,29 @@
     if (typeof window.clarity === 'function') window.clarity('event', 'booking_calendar_open');
   });
 
+  document.querySelector('[data-cv-download]')?.addEventListener('click', () => {
+    if (typeof window.clarity === 'function') window.clarity('event', 'cv_download');
+  });
+
   document.querySelectorAll('a[href^="mailto:"]').forEach((link) => {
     link.addEventListener('click', () => {
       if (typeof window.clarity === 'function') window.clarity('event', 'contact_email_click');
     });
   });
 
-  const statement = document.querySelector('.statement-inner');
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
+  const film = document.querySelector('#film-dialog');
+  if (film) {
+    const video = film.querySelector('video');
+    document.querySelectorAll('[data-film-open]').forEach((button) => {
+      button.addEventListener('click', () => {
+        if (!film.open) film.showModal();
+        video.play().catch(() => {});
       });
-    }, { threshold: 0.45 });
-    observer.observe(statement);
-  } else {
-    statement.classList.add('is-visible');
+    });
+    film.querySelector('[data-film-close]').addEventListener('click', () => film.close());
+    film.addEventListener('click', (event) => {
+      if (event.target === film) film.close();
+    });
+    film.addEventListener('close', () => video.pause());
   }
 })();

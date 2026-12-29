@@ -20,6 +20,12 @@ Neovim and do not publish or push it until Fabricio approves the preview.
 
 ## Implementation map
 
+As of 2026-12-28, selected case 03 is DuckLake architecture. It replaces the
+Hockey card because its source repository returns 404. Read
+`tools/ducklake-architecture.md` for the new copy and original animated GIF
+provenance. The earlier Hockey page and assets remain at their original paths
+for existing links, outside the selected-work navigation.
+
 - `index.html`: landing page, selected cases and Google Calendar booking CTA.
 - `src/styles/site.css`: canonical color tokens, type sizes, layout and responsive
   behavior; `src/styles/cases.css`: case page styling.
@@ -45,8 +51,8 @@ Neovim and do not publish or push it until Fabricio approves the preview.
   provenance, dependencies and exact difference from the original script.
 - `tools/capture_hockey_scraping.py` and `tools/hockey-scraping-demo.md`:
   reproducible first-page scraping capture, verification and provenance.
-- `work/`: three featured case pages (T-shirt vision, browser automation,
-  Hockey pipeline) documenting scope and limits. Avoid claims beyond code and
+- `work/`: selected case pages (T-shirt vision, browser automation,
+  DuckLake architecture), plus the earlier Hockey case, documenting scope and limits. Avoid claims beyond code and
   captured results.
 
 The booking button uses `https://calendar.app.google/RMEMLee7sZAS9edF8` for

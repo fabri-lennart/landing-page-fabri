@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102316">
+  <meta name="description" content="A local DuckLake walkthrough with 9.55 million NYC taxi trips, a SQLite metadata catalog, Parquet files and a comparison with Iceberg, Delta Lake and Hudi.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Exploring DuckLake and lakehouse formats — Fabricio Lennart">
+  <meta property="og:description" content="Trace a query through DuckDB, a SQL metadata catalog and Parquet files with an animated DuckLake architecture diagram.">
+  <title>Exploring DuckLake and Lakehouse Formats — Fabricio Lennart</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../src/fonts/AlloVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../src/styles/site.css">
+  <link rel="stylesheet" href="../src/styles/cases.css">
+  <script src="../src/javascript/clarity.js" defer></script>
+</head>
+<body class="case-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="case-header" id="top">
+    <div class="wrap case-header-inner">
+      <a class="case-brand" href="../index.html" aria-label="Fabricio Lennart, home"><span>FL<span class="case-brand-mark">.</span></span><span class="case-brand-role">Data &amp; AI Engineer</span></a>
+      <nav class="case-nav" aria-label="Main navigation"><a href="../index.html#work">Work</a><a href="../index.html#approach">Approach</a><a href="../index.html#about">About</a></nav>
+      <a class="case-header-cta" href="../index.html#contact">Let's talk <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="wrap case-hero-inner">
+        <div>
+          <p class="case-breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../index.html#work">Work</a><span aria-hidden="true">/</span><span>DuckLake</span></p>
+          <span class="case-kicker">DuckLake / data engineering</span>
+          <h1 id="case-title">Exploring DuckLake<br><em>and lakehouse formats.</em></h1>
+          <p class="case-hero-lead">A local NYC taxi demo makes table metadata visible: how DuckDB finds a snapshot in a SQLite catalog, then reads the matching Parquet files. An animated diagram follows the architecture.</p>
+          <div class="case-hero-actions">
+            <a class="case-primary-link" href="https://github.com/fabri-lennart/ducklake-architecture" target="_blank" rel="noopener noreferrer">Explore the repository <span aria-hidden="true">↗</span></a>
+            <a class="case-quiet-link" href="#context">Read the case <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <div class="case-hero-art">
+          <p class="case-art-label"><span>Animated architecture walkthrough</span><span>Local DuckLake</span></p>
+          <figure class="case-art-frame case-art-frame--demo case-art-frame--scraping">
+            <img src="../src/images/ducklake-architecture.gif" width="800" height="1000" alt="Animated DuckLake architecture: DuckDB queries a SQLite metadata catalog and reads partitioned Parquet files" loading="eager" decoding="async">
+          </figure>
+          <p class="case-art-note">My original architecture GIF, also shared on LinkedIn. It illustrates query and metadata paths; the SQL walkthrough lives in the repository.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-facts" aria-label="Project facts">
+      <dl class="wrap case-facts-list">
+        <div><dt>Dataset</dt><dd>9,554,722 NYC taxi trips</dd></div>
+        <div><dt>Local stack</dt><dd>DuckDB · SQLite · Parquet</dd></div>
+        <div><dt>Period</dt><dd>January–March 2024</dd></div>
+      </dl>
+    </section>
+
+    <section class="case-section" id="context" aria-labelledby="context-title">
+      <div class="wrap case-section-inner">
+        <p class="case-section-number">01 / Context</p>
+        <div>
+          <h2 id="context-title">Follow a query from catalog to files.</h2>
+          <p>DuckLake stores table data in Parquet and tracks table versions in a SQL catalog. This project loads three months of NYC taxi trips, then uses a March revenue query to explain how metadata identifies the current snapshot and the matching partition.</p>
+          <div class="case-split">
+            <div><h3>The question</h3><p>Which files belong to a table at a given version, and which of those files does a query need to read?</p></div>
+            <div><h3>My work</h3><p>I built the local demo, SQL catalog walkthrough and architecture diagrams to make that path easier to inspect and compare with other lakehouse formats.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section case-section--tint" aria-labelledby="decisions-title">
+      <div class="wrap case-section-inner">
+        <p class="case-section-number">02 / How it works</p>
+        <div>
+          <h2 id="decisions-title">Separate metadata from table data.</h2>
+          <p>The local example uses a SQLite catalog and partitioned Parquet files. The scripts expose the table definitions, snapshots, partitions and file paths behind the query.</p>
+          <div class="case-decisions">
+            <article class="case-decision"><span>01 / LOAD</span><h3>Build the local table</h3><p>Download the taxi exports, attach a DuckLake catalog and load January through March into the trips table.</p></article>
+            <article class="case-decision"><span>02 / INSPECT</span><h3>Read the catalog</h3><p>Follow the commented SQLite walkthrough to connect table definitions and snapshots to partitions and Parquet paths.</p></article>
+            <article class="case-decision"><span>03 / QUERY</span><h3>Trace the March scan</h3><p>Use <code>EXPLAIN ANALYZE</code> on a query filtered by year and month. The documented plan scans one of the three trip files.</p></article>
+          </div>
+          <ul class="case-tech" aria-label="Technologies"><li>DuckLake</li><li>DuckDB</li><li>SQLite</li><li>Parquet</li><li>SQL</li><li>Polars</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="scope-title">
+      <div class="wrap case-section-inner">
+        <p class="case-section-number">03 / Comparison</p>
+        <div>
+          <h2 id="scope-title">Same metadata question, different formats.</h2>
+          <p>The README compares the metadata source a compatible engine consults: SQL catalog tables in DuckLake; a catalog pointer, JSON metadata and manifests in Iceberg; commits and checkpoints under <code>_delta_log</code> in Delta Lake; and the timeline under <code>.hoodie</code> in Hudi.</p>
+          <p>It also discusses when direct Parquet queries are enough, when table history helps reproduce a report, and when a shared catalog or managed warehouse fits the workload.</p>
+          <div class="case-note"><strong>Scope of this project</strong><p>This is a local DuckLake demo and an architectural comparison. The repository does not run a four-format performance benchmark or deploy the illustrated PostgreSQL and object-storage setup. The GIF explains the architecture rather than recording a query execution.</p></div>
+          <a class="case-source-link" href="https://github.com/fabri-lennart/ducklake-architecture/blob/main/sql/06_explore_catalog_sqlite.sql" target="_blank" rel="noopener noreferrer">Read the SQL catalog walkthrough <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="case-next" aria-label="Next project"><div class="wrap case-next-inner"><div><p class="case-next-label">Next project / Applied vision</p><a href="t-shirt-vision.html">Automated counting with computer vision</a></div><span class="case-next-arrow" aria-hidden="true">↗</span></div></nav>
+    <section class="case-close" aria-labelledby="close-title"><div class="wrap case-close-inner"><div><p class="case-kicker">Continue the conversation</p><h2 id="close-title">Have a data problem worth solving?</h2></div><div class="case-close-links"><a class="case-primary-link" href="../index.html#contact">Get in touch <span aria-hidden="true">↗</span></a><a class="case-quiet-link" href="../index.html#work">Back to selected work <span aria-hidden="true">↗</span></a></div></div></section>
+  </main>
+
+  <footer class="case-footer"><div class="wrap case-footer-inner"><strong>Fabricio Lennart<span class="case-brand-mark">.</span></strong><span>Data &amp; AI engineering, grounded in real work.</span><a href="https://github.com/fabri-lennart" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="../privacy.html">Privacy</a><a href="../src/fonts/OFL.txt">Allo font license</a></div></footer>
+</body>
+</html>
