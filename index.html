@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="page-type" content="service">
   <meta name="site-kind" content="other">
-  <meta name="theme-color" content="#080808">
+  <meta name="theme-color" content="#e3dac9">
   <meta name="description" content="Fabricio Lennart designs AI agents, automates business workflows and builds the data pipelines that help teams scale.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Fabricio Lennart — AI Agents & Business Automation">
@@ -19,7 +19,8 @@
   <link rel="stylesheet" href="src/styles/ai-home.css">
   <script src="src/javascript/clarity.js" defer></script>
   <script src="src/javascript/site.js" defer></script>
-  <script src="src/javascript/hero-background.js" defer></script>
+  <script src="src/javascript/hero-scroll.js" defer></script>
+  <script src="src/javascript/hero-intro.js" defer></script>
   <script src="src/javascript/sequence-art.js" defer></script>
   <script src="src/javascript/scroll-sequence.js" defer></script>
 </head>
@@ -49,26 +50,26 @@
   <main id="main">
     <div class="hero-prologue" data-hero-prologue>
       <section class="hero signal-hero" data-hero-stage aria-labelledby="hero-title">
-        <div class="hero-background" aria-hidden="true">
-          <video data-hero-video muted loop playsinline preload="metadata" poster="src/media/hero-agent-loop.webp" tabindex="-1">
-            <source src="src/media/hero-agent-loop.mp4" type="video/mp4">
-          </video>
-        </div>
         <div class="wrap signal-inner">
+          <figure class="signal-intro" data-hero-intro>
+            <video controls muted playsinline preload="auto" width="720" height="1280" poster="src/media/fabricio-intro.webp" aria-label="AI-generated introduction by Fabricio Lennart">
+              <source src="src/media/fabricio-intro.mp4" type="video/mp4">
+              <track src="src/media/fabricio-intro.en.vtt" kind="captions" srclang="en" label="English">
+            </video>
+            <button class="intro-listen" type="button" hidden>Play intro with sound</button>
+          </figure>
           <div class="signal-copy">
+            <p class="signal-name">Fabricio Lennart</p>
             <h1 id="hero-title"><span class="signal-line"><span>Make AI do</span></span> <span class="signal-line"><span>the work.</span></span></h1>
             <p class="hero-description">I build AI agents and data pipelines that cut manual processing costs and help your team respond to customers and leads faster.</p>
             <div class="hero-actions">
               <button class="button button-cream" type="button" data-booking-open>Discuss your automation <span aria-hidden="true">↗</span></button>
+              <a class="text-link signal-experience" href="#experience">See my experience <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </div>
         <div class="wrap signal-foot">
           <a href="#automation-story">Follow an automation <span aria-hidden="true">↓</span></a>
-          <div class="signal-foot-actions">
-            <button class="film-open" type="button" data-film-open aria-haspopup="dialog" aria-controls="film-dialog">Watch the example <span aria-hidden="true">▷</span></button>
-            <button class="hero-video-toggle" type="button" data-hero-video-toggle aria-label="Play background video" hidden></button>
-          </div>
         </div>
       </section>
     </div>
@@ -80,7 +81,10 @@
         <div class="wrap sequence-inner">
           <header class="sequence-head">
             <h2 id="story-title">Inside an automation</h2>
-            <a href="#approach">Skip to services <span aria-hidden="true">↓</span></a>
+            <div class="sequence-actions">
+              <button class="film-open" type="button" data-film-open aria-haspopup="dialog" aria-controls="film-dialog">Watch the example <span aria-hidden="true">▷</span></button>
+              <a href="#approach">Skip to services <span aria-hidden="true">↓</span></a>
+            </div>
           </header>
           <div class="sequence-copy">
             <article class="sequence-chapter" data-sequence-chapter>
